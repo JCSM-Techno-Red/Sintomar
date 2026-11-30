@@ -1,0 +1,120 @@
+from pathlib import Path
+import argparse
+import os
+import socket
+import sys
+import threading
+import time
+import webbrowser
+from urllib.request import urlopen
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "backend"))
+HOST = "127.0.0.1"
+PORT = 5188
+
+
+def configurar_dados(pasta):
+    from cryptography.fernet import Fernet
+    pasta.mkdir(parents=True, exist_ok=True)
+    chave = pasta / "chave.key"
+    banco = pasta / "sintomar.db"
+    if not chave.exists():
+        if banco.exists():
+            raise RuntimeError("Restaure a chave.key correspondente ao banco antes de abrir.")
+        with chave.open("xb") as arquivo:
+            arquivo.write(Fernet.generate_key())
+    os.environ["ENCRYPTION_KEY"] = chave.read_text(encoding="ascii").strip()
+    os.environ["DATABASE_URL"] = "sqlite:///" + banco.as_posix()
+    os.environ["BACKUP_DIR"] = str(pasta / "backups")
+
+
+def abrir_quando_pronto(url):
+    for _ in range(100):
+        try:
+            with urlopen(url + "/api/health", timeout=0.5) as resposta:
+                if resposta.status == 200:
+                    webbrowser.open(url)
+                    return
+        except OSError:
+            time.sleep(0.2)
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--sem-navegador", action="store_true")
+    parser.add_argument("--dados", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-GitHub")
+    args = parser.parse_args()
+    with socket.socket() as sock:
+        sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        try:
+            sock.bind((HOST, PORT))
+        except OSError as erro:
+            if erro.winerror != 10048:
+                raise
+            sock.bind((HOST, 0))
+        porta = sock.getsockname()[1]
+        if os.getenv("SINTOMAR_INFORMAR_PORTA"):
+            print(porta, flush=True)
+        configurar_dados(args.dados.resolve())
+        from alembic import command
+        from alembic.config import Config
+        import uvicorn
+        from fastapi.responses import FileResponse, PlainTextResponse
+        from fastapi.staticfiles import StaticFiles
+        from fastapi import FastAPI
+        from app.main import app as api, _ciclo_de_vida
+
+        backend = ROOT / "backend"
+        cfg = Config(str(backend / "alembic.ini"))
+        cfg.set_main_option("script_location", str(backend / "migrations").replace("%", "%%"))
+        from alembic.script import ScriptDirectory
+        from datetime import datetime
+        import sqlite3
+        dados = args.dados.resolve()
+        banco = dados / "sintomar.db"
+        if banco.is_file():
+            with sqlite3.connect(banco) as origem:
+                revisao = origem.execute("SELECT version_num FROM alembic_version").fetchone()
+                if revisao != (ScriptDirectory.from_config(cfg).get_current_head(),):
+                    backups = dados / "backups"
+                    backups.mkdir(exist_ok=True)
+                    destino = backups / datetime.now().strftime("antes-atualizacao-%Y%m%d-%H%M%S-%f.db")
+                    with sqlite3.connect(destino) as copia:
+                        origem.backup(copia)
+        command.upgrade(cfg, "head")
+        site = FastAPI(lifespan=_ciclo_de_vida, docs_url=None, redoc_url=None, openapi_url=None)
+        instancia = os.getenv("SINTOMAR_INSTANCIA")
+        if instancia:
+            @site.get("/instancia-local", response_class=PlainTextResponse)
+            def instancia_local():
+                return instancia
+        site.mount("/api", api)
+        dist = ROOT / "frontend" / "dist"
+        site.mount("/assets", StaticFiles(directory=dist / "assets"))
+        @site.get("/")
+        def inicio(avaliacao: str = ""):
+            return FileResponse(dist / ("index.html" if avaliacao == "1" else "inicio.html"))
+
+        @site.get("/{caminho:path}")
+        def pagina(caminho: str):
+            arquivo = (dist / caminho).resolve()
+            if arquivo.is_relative_to(dist) and arquivo.is_file():
+                return FileResponse(arquivo)
+            return FileResponse(dist / "index.html")
+        url = f"http://{HOST}:{porta}"
+        print(f"Sintomar: {url}  |  Ctrl+C para encerrar.", flush=True)
+        if not args.sem_navegador:
+            threading.Thread(target=abrir_quando_pronto, args=(url,), daemon=True).start()
+        servidor = uvicorn.Server(uvicorn.Config(site, host=HOST, port=porta, loop="asyncio", http="h11"))
+        if instancia:
+            def aguardar_painel():
+                sys.stdin.read()
+                servidor.should_exit = True
+            threading.Thread(target=aguardar_painel, daemon=True).start()
+        servidor.run(sockets=[sock])
+
+
+if __name__ == "__main__":
+    main()
+

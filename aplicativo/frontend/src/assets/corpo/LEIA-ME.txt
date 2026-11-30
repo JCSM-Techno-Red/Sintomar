@@ -1,0 +1,5 @@
+Ilustrações sintéticas para seleção de localização corporal, geradas para o Sintomar.
+Não representam pacientes reais nem constituem referência diagnóstica.
+Canvas RGBA 600 x 1020, correspondente às coordenadas lógicas 100 x 170 do mapa.
+O desenho e os cliques compartilham a máscara de transparência.
+Ao trocar uma ilustração, conferir mãos, pés, lados e fronteiras de cada região.

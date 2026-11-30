@@ -1,0 +1,263 @@
+[
+  {
+    "nome": "Febre amarela",
+    "grupo": "Viral",
+    "agente": "Vírus da febre amarela",
+    "descricao": "Infecção viral transmitida por mosquitos.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/yellow-fever",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Raiva",
+    "grupo": "Viral",
+    "agente": "Vírus da raiva",
+    "descricao": "Infecção viral que afeta o sistema nervoso, geralmente transmitida pela saliva de mamíferos infectados.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Hepatite A",
+    "grupo": "Viral",
+    "agente": "Vírus da hepatite A",
+    "descricao": "Infecção viral do fígado, associada principalmente à transmissão fecal-oral.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-a",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Hepatite C",
+    "grupo": "Viral",
+    "agente": "Vírus da hepatite C",
+    "descricao": "Infecção viral do fígado transmitida principalmente por contato com sangue infectado.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Hepatite E",
+    "grupo": "Viral",
+    "agente": "Vírus da hepatite E",
+    "descricao": "Infecção viral do fígado, frequentemente associada a água contaminada.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-e",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Poliomielite",
+    "grupo": "Viral",
+    "agente": "Poliovírus",
+    "descricao": "Infecção viral que pode atingir o sistema nervoso e causar paralisia.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/poliomyelitis",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Mpox",
+    "grupo": "Viral",
+    "agente": "Monkeypox virus",
+    "descricao": "Infecção viral que pode causar lesões na pele e manifestações sistêmicas.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/mpox",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Doença pelo vírus Ebola",
+    "grupo": "Viral",
+    "agente": "Orthoebolavirus",
+    "descricao": "Doença viral grave transmitida pelo contato com fluidos corporais infectados.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/ebola-disease",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Cólera",
+    "grupo": "Bacteriana",
+    "agente": "Vibrio cholerae",
+    "descricao": "Infecção intestinal bacteriana adquirida por água ou alimentos contaminados.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/cholera",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Hanseníase",
+    "grupo": "Bacteriana",
+    "agente": "Mycobacterium leprae",
+    "descricao": "Doença infecciosa crônica que afeta sobretudo a pele e os nervos periféricos.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/leprosy",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Tétano",
+    "grupo": "Bacteriana",
+    "agente": "Clostridium tetani",
+    "descricao": "Doença causada por uma toxina bacteriana após contaminação de feridas.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/tetanus",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Sífilis",
+    "grupo": "Bacteriana",
+    "agente": "Treponema pallidum",
+    "descricao": "Infecção bacteriana transmitida por contato sexual ou durante a gestação.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/syphilis",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Gonorreia",
+    "grupo": "Bacteriana",
+    "agente": "Neisseria gonorrhoeae",
+    "descricao": "Infecção sexualmente transmissível de origem bacteriana.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/gonorrhoea-(neisseria-gonorrhoeae-infection)",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Febre tifoide",
+    "grupo": "Bacteriana",
+    "agente": "Salmonella Typhi",
+    "descricao": "Infecção bacteriana sistêmica associada à ingestão de água ou alimentos contaminados.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/typhoid",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Coqueluche",
+    "grupo": "Bacteriana",
+    "agente": "Bordetella pertussis",
+    "descricao": "Infecção bacteriana respiratória altamente contagiosa.",
+    "fonte": "https://www.who.int/health-topics/pertussis",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Ascaridíase",
+    "grupo": "Verminose",
+    "agente": "Ascaris lumbricoides",
+    "descricao": "Helmintíase intestinal adquirida pela ingestão de ovos do parasita.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Tricuríase",
+    "grupo": "Verminose",
+    "agente": "Trichuris trichiura",
+    "descricao": "Helmintíase intestinal transmitida pela ingestão de ovos presentes no ambiente contaminado.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Ancilostomíase",
+    "grupo": "Verminose",
+    "agente": "Ancylostoma duodenale e Necator americanus",
+    "descricao": "Helmintíase cujas larvas podem penetrar pela pele em contato com solo contaminado.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Estrongiloidíase",
+    "grupo": "Verminose",
+    "agente": "Strongyloides stercoralis",
+    "descricao": "Infecção por helminto intestinal com ciclo de autoinfecção.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/soil-transmitted-helminth-infections",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Esquistossomose",
+    "grupo": "Verminose",
+    "agente": "Schistosoma spp.",
+    "descricao": "Doença parasitária adquirida pelo contato com água doce contendo larvas do parasita.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/schistosomiasis",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Teníase",
+    "grupo": "Verminose",
+    "agente": "Taenia spp.",
+    "descricao": "Infecção intestinal por tênias adultas, relacionada ao consumo de carne infectada sem cozimento suficiente.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/taeniasis-cysticercosis",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Cisticercose",
+    "grupo": "Verminose",
+    "agente": "Larvas de Taenia solium",
+    "descricao": "Infecção dos tecidos após ingestão de ovos de Taenia solium; não é o mesmo que teníase.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/taeniasis-cysticercosis",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Filariose linfática",
+    "grupo": "Verminose",
+    "agente": "Vermes filariais",
+    "descricao": "Infecção parasitária transmitida por mosquitos que pode comprometer o sistema linfático.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/lymphatic-filariasis",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Equinococose",
+    "grupo": "Verminose",
+    "agente": "Echinococcus spp.",
+    "descricao": "Infecção por formas larvárias de tênias do gênero Echinococcus, com comprometimento de órgãos.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/echinococcosis",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Oncocercose",
+    "grupo": "Verminose",
+    "agente": "Onchocerca volvulus",
+    "descricao": "Helmintíase transmitida por simulídeos, com possíveis manifestações cutâneas e oculares.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/onchocerciasis",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Doença de Chagas",
+    "grupo": "Protozoário",
+    "agente": "Trypanosoma cruzi",
+    "descricao": "Infecção parasitária com diferentes vias de transmissão e possíveis formas crônicas.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/chagas-disease-(american-trypanosomiasis)",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Leishmaniose",
+    "grupo": "Protozoário",
+    "agente": "Leishmania spp.",
+    "descricao": "Grupo de doenças parasitárias com formas cutâneas, mucosas e viscerais.",
+    "fonte": "https://www.who.int/news-room/fact-sheets/detail/leishmaniasis",
+    "origem": "Organização Mundial da Saúde (OMS)",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Giardíase",
+    "grupo": "Protozoário",
+    "agente": "Giardia duodenalis",
+    "descricao": "Infecção intestinal parasitária transmitida pela ingestão do parasita em água, alimentos ou superfícies contaminadas.",
+    "fonte": "https://www.cdc.gov/giardia/about/index.html",
+    "origem": "CDC",
+    "data_consulta": "08/11/2026"
+  },
+  {
+    "nome": "Toxoplasmose",
+    "grupo": "Protozoário",
+    "agente": "Toxoplasma gondii",
+    "descricao": "Infecção parasitária com diferentes vias de transmissão, incluindo alimentos e transmissão durante a gestação.",
+    "fonte": "https://www.cdc.gov/toxoplasmosis/about/index.html",
+    "origem": "CDC",
+    "data_consulta": "08/11/2026"
+  }
+]

@@ -1,0 +1,24 @@
+/* Additional workspace components share the 14.0 theme tokens. */
+.p141-antro,.p141-turno,.p141-filters{padding:16px;margin-bottom:16px}
+.dash-col .p141-antro{margin:0}
+.p141-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.p141-title h2,.p141-antro h2,.p141-turno h2{font-size:17px;margin:0 0 10px;color:var(--ink);font-weight:650}
+.p141-title small,.p141-note{font-size:13px;color:var(--texto-suave);line-height:1.5}
+.p141-note{margin:8px 0 0}
+.p141-measures,.p141-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:end}
+.p141-filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+.p141-turno>.p141-filters{grid-template-columns:repeat(2,minmax(0,1fr)) auto;padding:0;margin:0}
+.p141-measures label,.p141-filters label,.p141-imc{display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--texto-suave);font-weight:600;font-size:13px}
+.p141-measures input,.p141-filters input,.p141-filters select{border:1px solid var(--linha-forte);border-radius:8px;padding:9px 10px;font:inherit;color:var(--ink);background:var(--paper-raised);min-width:0;min-height:40px;width:100%}
+.p141-measures input:disabled{opacity:.6}
+.p141-imc output{display:block;font-size:18px;font-weight:650;color:var(--petrol);min-height:40px;padding:8px 10px;background:var(--paper);border:1px solid var(--linha);border-radius:8px}
+.p141-measures dl,.p141-measures dd{margin:0}.p141-measures dt{color:var(--texto-suave);font-size:13px}.p141-measures dd{font-weight:650;margin-top:6px}
+.p141-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.p141-quick{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:7px;color:var(--texto-suave);font-size:13px}.p141-quick .btn{min-height:32px;padding:6px 10px;border-color:var(--linha);background:var(--paper-raised)}
+.p141-summary{margin:18px 0}.p141-stat{padding:18px;display:flex;flex-direction:column;gap:8px}.p141-stat span{font-size:13px;color:var(--texto-suave)}.p141-stat strong{font-size:30px;color:var(--petrol)}
+.p141-tables{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.p141-counts{padding:0;list-style:none;margin:0}.p141-counts li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--linha);padding:9px 0}.p141-counts li:last-child{border-bottom:none}
+.p141-reference{padding:10px 0;border-top:1px solid var(--linha)}.p141-reference h3{margin:0 0 6px;font-size:16px}
+.dash-grid:has(.dash-paciente) .p141-antro{grid-column:1/-1}
+@media(min-width:1260px){.dash-grid:has(.dash-paciente) .p141-antro{grid-row:2;grid-column:1/-1}.dash-grid:has(.dash-paciente) .dash-resultados{grid-row:3}.dash-grid:has(.dash-paciente) .dash-sintomas,.dash-grid:has(.dash-paciente) .dash-mapa-corporal{grid-row:3}}
+@media(max-width:900px){.p141-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.p141-turno>.p141-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.p141-tables{grid-template-columns:1fr}}
+@media(max-width:620px){.p141-antro,.p141-turno,.p141-filters{padding:14px}.p141-measures,.p141-filters,.p141-turno>.p141-filters{grid-template-columns:1fr}.p141-turno>.p141-filters{padding:0}.p141-title{display:block}}

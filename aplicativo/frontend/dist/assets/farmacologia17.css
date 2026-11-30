@@ -1,0 +1,6 @@
+.farm17 h2,.farm17 h3{color:var(--ink);margin:12px 0}.farm17 h3{font-size:22px}.farm17 h4{margin:22px 0 8px}
+.farm17 fieldset{border:1px solid var(--linha);border-radius:9px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 20px;margin:12px 0}
+.farm17 legend{font-weight:600;padding:0 5px}.farm17 fieldset label{display:flex;align-items:center;gap:8px;min-height:36px}.farm17 fieldset input{width:18px;height:18px;flex:none}
+.farm17 input[type=search]{font:inherit;color:var(--ink);background:var(--paper-raised);border:1px solid var(--linha-forte);padding:10px;border-radius:7px;width:100%}
+.farm17 a{color:var(--petrol);text-decoration:underline}.farm17 article small{display:block;margin-top:20px;color:var(--texto-suave)}
+@media(max-width:700px){.farm17 .bib-paineis{display:flex;flex-direction:column}.farm17 .bib-paineis nav{max-height:165px;overflow:auto}.farm17 .bib-paineis article{overflow-wrap:anywhere}}

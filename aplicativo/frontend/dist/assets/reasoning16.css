@@ -1,0 +1,7 @@
+.r16-panel{margin:10px 0;border:1px solid var(--linha);border-radius:9px;background:var(--paper);color:var(--ink);font-size:14px;overflow-wrap:anywhere}
+.r16-panel summary{padding:12px;cursor:pointer;color:var(--petrol);font-weight:650}
+.r16-content{border-top:1px solid var(--linha);padding:12px;display:grid;gap:12px}
+.r16-content p{margin:0;line-height:1.5}
+.r16-content small{color:var(--texto-suave);line-height:1.45}
+.r16-content label{display:grid;gap:4px;font-weight:600;min-width:0}
+.r16-content select{width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--paper-raised);border:1px solid var(--linha-forte);padding:8px;border-radius:6px}

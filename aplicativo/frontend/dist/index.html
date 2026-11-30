@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sintomar — Diagnóstico por sintomas</title>
+    <script type="module" crossorigin src="/assets/index-qtj-zdic.js?v=21"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CAzcr3H8.css">
+  <link rel="stylesheet" href="/assets/redesign.css">
+  <link rel="stylesheet" href="/assets/refinement.css">
+  <link rel="stylesheet" href="/assets/patch141.css?v=14.1">
+  <link rel="stylesheet" href="/assets/clinical15.css?v=15">
+<link rel="stylesheet" href="/assets/reasoning16.css">
+<link rel="stylesheet" href="/assets/farmacologia17.css">
+<style>
+.redesign-toolbar .toolbar-brand,.toolbar-controls{display:flex;align-items:center;gap:8px}
+.toolbar-controls{padding-inline-start:12px;border-inline-start:1px solid var(--linha-forte)}
+.redesign-toolbar .toolbar-controls #theme-toggle{margin:0}
+.redesign-toolbar #ui-status:empty{display:none}
+@media(max-width:520px){.redesign-toolbar .toolbar-brand span{display:none}.toolbar-controls{gap:6px;padding-inline-start:7px}}
+.app-sidebar .app-brand{display:none}
+.redesign-toolbar .toolbar-controls #nav-toggle{display:grid;place-items:center;width:38px;height:38px;border-radius:8px;border:1px solid var(--linha-forte);color:var(--petrol);background:var(--paper-raised)}
+#nav-toggle svg{width:22px;height:22px}
+#nav-toggle[aria-expanded=false] .direction{transform:translateX(27px) scaleX(-1)}
+.redesign-toolbar .toolbar-controls #nav-toggle:hover{background:var(--surface-hover)}
+@media(max-width:760px){.nav-collapsed .app-sidebar{display:none}}
+</style><style>
+.redesign-toolbar .toolbar-right{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.redesign-toolbar #ui-status:not(:empty){order:3;width:100%}
+.redesign-toolbar .toolbar-right #theme-toggle,.landing .top select#theme-toggle{margin:0;display:block;font:inherit;font-weight:600;font-size:13px;border:1px solid var(--linha-forte);border-radius:8px;padding:7px 8px;min-height:36px;color:var(--ink);background:var(--paper-raised)}
+:root[data-theme=clinic]{color-scheme:light;--paper:#edf3fb;--paper-raised:#fff;--ink:#132e4e;--petrol:#16598b;--petrol-light:#174e79;--primary:#175a8b;--primary-hover:#13496f;--linha:#cad8e7;--linha-forte:#91aac1;--texto-suave:#375472;--surface-hover:#dceafa;--focus:#1765a3}
+html[data-theme=clinic] :is(.app-sidebar,.landing .top){background:#193e60;color:white}
+html[data-theme=clinic] .app-nav-item.active{background:#246599;color:white}
+html[data-theme=clinic] .landing .hero{--banner-bg:#dceafa;--banner-text:#163655;--banner-accent:#185983;--surface:#eff5fc;background:linear-gradient(110deg,#fff,var(--banner-bg))}
+@media(max-width:420px){.redesign-toolbar .toolbar-right{gap:5px}.redesign-toolbar .toolbar-right #theme-toggle{font-size:12px;padding:5px}}
+</style></head>
+  <body>
+    <header class="redesign-toolbar"><a href="/" class="toolbar-brand" aria-label="Início do Sintomar" title="Início do Sintomar"><img src="/favicon.svg" alt="" width="30" height="30"><span>Sintomar</span></a><div class="toolbar-controls" role="group" aria-label="Controles do sistema"><button id="nav-toggle" type="button" aria-expanded="true" aria-label="Recolher menu" title="Recolher menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M8 4v16"/><path class="direction" d="m15 9-3 3 3 3"/></svg></button></div><div class="toolbar-right" role="group" aria-label="Preferências e ajuda"><select id="theme-toggle" aria-label="Tema"><option value="light">Tema claro</option><option value="dark">Tema escuro</option><option value="clinic">Tema Clínica</option></select><button id="about-toggle" type="button">Ajuda e sobre</button></div><span id="ui-status" role="status"></span></header><div id="root"></div>
+
+  <script src="/assets/refinement.js?v=19"></script></body>
+</html>
+
