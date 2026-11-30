@@ -1,128 +1,367 @@
 # Sintomar
 
+![Python](https://img.shields.io/badge/Python-3.12-blue)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688)
+![SQLite](https://img.shields.io/badge/SQLite-Database-003B57)
+![Platform](https://img.shields.io/badge/Platform-Windows-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
+![Status](https://img.shields.io/badge/Status-Development-orange)
+
 **Sistema local de apoio ao registro clínico, acompanhamento de pacientes e consulta de referências em saúde.**
 
-O Sintomar reúne ferramentas para organização de informações clínicas, registro de sintomas e sinais, acompanhamento de medições e apresentação de hipóteses por compatibilidade. Esta distribuição é uma demonstração local para Windows x64, com interface acessada pelo navegador.
+O Sintomar reúne ferramentas para organização de informações clínicas, registro de sintomas e sinais, acompanhamento de medições, consulta de referências e apresentação de hipóteses por compatibilidade.
 
-> **Status:** desenvolvimento e avaliação pré-clínica. Não é um sistema de diagnóstico validado, não substitui profissionais de saúde e não deve ser utilizado para decisões clínicas reais.
+A aplicação integra diferentes recursos em uma interface web centralizada, executada localmente no computador.
+
+> **Aviso:** projeto em desenvolvimento e avaliação pré-clínica. Não constitui um sistema de diagnóstico validado, não substitui profissionais de saúde e não deve ser utilizado para decisões clínicas reais.
+
+---
+
+## Demonstração visual
+
+Capturas reais do Sintomar em execução, utilizando o tema escuro.
+
+### Tela inicial
+
+![Tela inicial](screenshots/inicio.jpeg)
+
+### Avaliação clínica e mapa corporal
+
+![Avaliação clínica](screenshots/avaliacao.jpeg)
+
+### Gestão de pacientes
+
+![Pacientes](screenshots/pacientes.jpeg)
+
+### Histórico de avaliações
+
+![Histórico](screenshots/historico.jpeg)
+
+### Biblioteca de condições clínicas
+
+![Biblioteca](screenshots/biblioteca.jpeg)
+
+### Estatísticas
+
+![Estatísticas](screenshots/estatisticas.jpeg)
+
+### Gestão e relatório de turnos
+
+![Relatório de turno](screenshots/relatorio.jpeg)
+
+As imagens apresentadas não contêm dados reais de pacientes.
+
+---
 
 ## Funcionalidades
 
 | Módulo | Recursos |
-| --- | --- |
-| Pacientes | Cadastro, máscaras brasileiras de data, CPF, CEP e telefone, cálculo de idade e histórico |
-| Avaliação clínica | Seleção de sintomas e sinais, mapa corporal, contexto clínico e hipóteses por compatibilidade |
-| Medições | Peso, altura, IMC, temperatura e glicemia com contexto e horário |
-| Histórico | Avaliações anteriores, medições e acesso ao registro de origem |
-| Biblioteca | Fichas clínicas, protocolos e pesquisa farmacológica |
-| Gestão de turnos | Abertura, encerramento, registro de pendências e relatórios por período |
-| Exportação | PDF de avaliações e relatórios de turno em PDF e CSV |
-| Interface | Tela inicial, temas claro e escuro |
+|---|---|
+| Avaliação clínica | Registro de sintomas, sinais e hipóteses por compatibilidade |
+| Mapa corporal | Seleção interativa de regiões corporais |
+| Pacientes | Cadastro, pesquisa e acompanhamento |
+| Medições | Peso, altura, IMC, temperatura e glicemia |
+| Histórico | Consulta de avaliações e medições anteriores |
+| Biblioteca | Fichas clínicas e referências |
+| Farmacologia | Pesquisa por princípio ativo e protocolos |
+| Estatísticas | Indicadores gerais do sistema |
+| Gestão de turnos | Abertura, encerramento e registro de pendências |
+| Exportação | Relatórios em PDF e CSV |
+| Personalização | Temas claro, escuro e Clínica |
+| Endereços | Preenchimento por CEP através do ViaCEP |
 
-## Transparência das hipóteses e acompanhamento
+## Base de conhecimento
 
-- Identificação dos termos que contribuíram para as hipóteses apresentadas.
-- Distinção entre termos vinculados a fichas que não pontuaram nos resultados exibidos e termos sem vínculo de pontuação.
-- Persistência desse resumo nas novas avaliações, sem reclassificação retroativa.
-- Histórico de temperatura e glicemia na ficha do paciente, incluindo a medição mais recente e acesso à avaliação de origem.
-- Filtro de contexto para glicemia.
+O catálogo apresentado pelo sistema contém:
 
-Sinônimos não pontuam em duplicidade.
+- 123 condições catalogadas no motor.
+- 83 condições físicas.
+- 40 condições mentais.
+- 1.241 sintomas catalogados.
+- 29 fichas na biblioteca de condições com fontes.
 
-## Como executar
+Esses números representam o conteúdo catalogado, não uma comprovação de cobertura ou precisão clínica.
 
-### Requisitos
+## Avaliação assistida
 
-- Windows x64.
-- Navegador web.
-- Permissão para gravar dados em `%LOCALAPPDATA%`.
+O sistema permite:
 
-Instale Python 3.12 para Windows com o inicializador `py`. O script cria um ambiente virtual e instala as dependências pela internet. A interface compilada já está incluída.
+- Selecionar sintomas observados.
+- Registrar sintomas explicitamente negados.
+- Identificar regiões corporais.
+- Registrar informações clínicas complementares.
+- Consultar hipóteses por compatibilidade.
+- Identificar os termos que contribuíram para os resultados.
+- Consultar avaliações anteriores.
 
-1. Extraia o ZIP completo em uma pasta.
-2. Abra a pasta `aplicativo`.
-3. Execute `Abrir-Sintomar.cmd`.
-4. Aguarde a abertura automática do navegador.
-5. Para encerrar, pressione `Ctrl+C` na janela do servidor.
+Os índices apresentados não representam probabilidades diagnósticas calibradas. Termos equivalentes não pontuam em duplicidade.
 
-O endereço padrão é `http://127.0.0.1:5188`. Se a porta estiver ocupada, o inicializador pode selecionar outra porta disponível. Consulte o endereço exibido no terminal.
+## Cadastro e acompanhamento
 
-Após a instalação das dependências, a internet é necessária para a consulta de CEP pelo ViaCEP e para abrir referências externas; a execução principal é local.
+- Cadastro de pacientes.
+- Cálculo automático de idade.
+- Máscaras brasileiras para datas, CPF, CEP e telefone.
+- Consulta de endereço pelo ViaCEP.
+- Histórico de avaliações.
+- Registro de temperatura e glicemia.
+- Cálculo automático do IMC.
+- Consulta de medições anteriores.
 
-## Armazenamento e backups
+## Biblioteca clínica e farmacológica
 
-O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão é `%LOCALAPPDATA%\Sintomar-GitHub`, separado de instalações existentes.
+A biblioteca reúne ferramentas para consulta de informações e referências:
 
-Uma instalação sem dados existentes cria uma base vazia.
+- Fichas de condições com fontes.
+- Condições catalogadas pelo motor.
+- Medicamentos relacionados a sintomas.
+- Índice por princípio ativo.
+- Pesquisa farmacológica.
+- Protocolos por condição.
 
-Antes de realizar manutenção, feche o aplicativo e faça uma cópia da pasta de dados completa, incluindo `sintomar.db` e `chave.key`. Não publique esses arquivos.
+O conteúdo possui finalidade informativa e não constitui prescrição ou recomendação terapêutica.
 
-Para abrir uma cópia isolada dos dados, execute no Prompt de Comando, dentro de `aplicativo`:
+## Personalização
 
-```bat
-Abrir-Sintomar.cmd --dados "C:\Sintomar-Demo-Dados"
-```
+O Sintomar disponibiliza três temas:
 
-Para iniciar sem abrir automaticamente o navegador:
+- **Claro:** interface convencional.
+- **Escuro:** interface com luminosidade reduzida.
+- **Clínica:** identidade visual alternativa em tons de azul.
 
-```bat
-Abrir-Sintomar.cmd --sem-navegador
-```
+A barra lateral pode ser recolhida para ampliar a área de trabalho.
+
+---
+
+## Tecnologias utilizadas
+
+| Tecnologia | Finalidade |
+|---|---|
+| Python 3.12 | Linguagem principal |
+| FastAPI | API e backend |
+| Uvicorn | Servidor local |
+| SQLAlchemy | Persistência e ORM |
+| SQLite | Banco de dados |
+| Alembic | Migrações |
+| Pydantic | Validação de dados |
+| Fernet | Criptografia de campos selecionados |
+| JavaScript | Interatividade |
+| HTML | Estrutura da interface |
+| CSS | Estilização |
+| ReportLab | Geração de documentos PDF |
+| ViaCEP | Consulta de endereços |
 
 ## Arquitetura
 
-- **Backend:** Python 3.12, FastAPI e Uvicorn.
-- **Persistência:** SQLite, SQLAlchemy e migrações Alembic.
-- **Proteção de campos:** criptografia autenticada Fernet.
-- **Frontend:** interface web compilada, JavaScript, HTML e CSS.
-- **Integração externa:** ViaCEP para preenchimento de endereço.
+A aplicação utiliza uma arquitetura local com interface web e backend Python.
+
+```mermaid
+flowchart TD
+    A[Navegador] --> B[Interface Web]
+    B --> C[FastAPI]
+    C --> D[Motor de Compatibilidade]
+    C --> E[SQLAlchemy]
+    E --> F[(SQLite)]
+    C --> G[Relatórios PDF e CSV]
+    C --> H[Catálogo Clínico]
+```
+
+## Estrutura do projeto
 
 ```text
 Sintomar/
+├── README.md
+├── LICENSE
+├── .gitignore
+├── screenshots/
 └── aplicativo/
     ├── Abrir-Sintomar.cmd
     ├── iniciar.py
     ├── requirements.txt
     ├── backend/
     │   ├── app/
-    │   └── migrations/
-    ├── frontend/
-    │   ├── dist/
-        └── src/assets/
+    │   ├── migrations/
+    │   └── alembic.ini
+    └── frontend/
+        ├── dist/
+        └── src/
+            └── assets/
 ```
 
-Esta distribuição contém o frontend compilado e alguns recursos de origem, não necessariamente o projeto frontend completo para recompilação.
-
-## Segurança e privacidade
-
-O servidor é vinculado ao endereço de loopback (`127.0.0.1`). A edição local abre sem login. Campos sensíveis selecionados são cifrados com Fernet; isso não equivale à criptografia integral do banco SQLite. O nome do paciente, por exemplo, não é cifrado pelo mecanismo de campos.
-
-A chave é armazenada localmente em arquivo separado. Proteja o acesso à pasta de dados, aos backups e aos PDFs exportados. Não exponha esta edição à rede nem utilize dados reais em demonstrações. Não há alegação de conformidade certificada com a LGPD.
-
-## Limitações clínicas
-
-O motor apresenta índices de compatibilidade, não probabilidades clínicas calibradas. Os resultados podem apresentar omissões relevantes e não possuem validação clínica suficiente para uso assistencial.
-
-A glicemia e a temperatura são registradas para acompanhamento, sem interpretação diagnóstica automática baseada exclusivamente nessas medições. A biblioteca farmacológica é informativa e não constitui prescrição, verificação individual de contraindicações ou recomendação terapêutica.
-
-São necessárias revisão clínica independente, validação do motor e avaliação de segurança antes de qualquer implantação assistencial.
-
-## Referências
-
-- [Protocolos Clínicos e Diretrizes Terapêuticas — Ministério da Saúde](https://www.gov.br/saude/pt-br/assuntos/pcdt)
-- [Rename 2024, 2ª edição](https://bvsms.saude.gov.br/bvs/publicacoes/relacao_nacional_medicamentos_2024_2ed.pdf)
-- [ViaCEP](https://viacep.com.br/)
-
-## Licença e autoria
-
-Copyright © 2026 JCSM-Techno-Red.
-
-O código do projeto acompanha a licença MIT em `LICENSE`. Dependências e materiais de terceiros conservam suas respectivas licenças. A Rename incluída no pacote é identificada na documentação como CC BY-NC-SA 4.0; observe suas condições, especialmente em redistribuições comerciais.
-
-## Contribuições
-
-Relatos de erros e sugestões são bem-vindos. Ao reportar problemas, informe o ambiente, os passos para reprodução e mensagens de erro, sem incluir dados pessoais, prontuários ou chaves.
+A distribuição inclui a interface compilada e recursos de origem. O projeto-fonte completo do frontend para recompilação não está necessariamente disponível nesta distribuição.
 
 ---
 
-**Sintomar — tecnologia para organização de informações clínicas, com transparência sobre seus limites.**
+## Instalação e execução
+
+### Requisitos
+
+- Windows x64.
+- Python 3.12.
+- Inicializador Python `py`.
+- Navegador web.
+- Conexão com a internet para instalação das dependências.
+- Permissão de gravação em `%LOCALAPPDATA%`.
+
+### Clonar o repositório
+
+```bash
+git clone https://github.com/JCSM-Techno-Red/Sintomar.git
+cd Sintomar
+```
+
+Também é possível baixar o projeto utilizando a opção **Code > Download ZIP** do GitHub.
+
+### Executar
+
+1. Abra a pasta `aplicativo`.
+2. Execute `Abrir-Sintomar.cmd`.
+3. Aguarde a instalação das dependências.
+4. O navegador será aberto automaticamente.
+
+O endereço padrão da aplicação é:
+
+```text
+http://127.0.0.1:5188
+```
+
+Caso a porta esteja ocupada, o inicializador poderá selecionar outra porta disponível.
+
+### Encerrar
+
+Pressione `Ctrl+C` no terminal do servidor.
+
+### Execução sem abertura automática do navegador
+
+```bat
+Abrir-Sintomar.cmd --sem-navegador
+```
+
+### Execução com armazenamento isolado
+
+```bat
+Abrir-Sintomar.cmd --dados "C:\Sintomar-Demo-Dados"
+```
+
+---
+
+## Armazenamento
+
+Os dados são armazenados localmente no computador.
+
+Diretório padrão:
+
+```text
+%LOCALAPPDATA%\Sintomar-GitHub
+```
+
+Uma instalação sem dados existentes cria uma base vazia.
+
+Os arquivos de banco de dados, chaves de criptografia, registros de execução e ambientes virtuais não devem ser publicados no repositório.
+
+## Backups
+
+Antes de realizar manutenção, encerre a aplicação e faça uma cópia completa do diretório de dados.
+
+Preserve especialmente:
+
+- Banco de dados SQLite.
+- Chave de criptografia correspondente.
+- Backups existentes.
+
+A perda da chave poderá impedir a recuperação dos campos criptografados.
+
+## Segurança e privacidade
+
+O Sintomar utiliza:
+
+- Servidor vinculado ao endereço local `127.0.0.1`.
+- Criptografia Fernet para campos selecionados.
+- Armazenamento local.
+- Recursos de auditoria.
+- Mecanismos de backup.
+- Exclusão de arquivos sensíveis do controle de versão.
+
+### Limitações de segurança
+
+Esta distribuição opera sem autenticação de usuários.
+
+A criptografia de campos não equivale à criptografia integral do banco de dados. Alguns campos, incluindo o nome do paciente, permanecem sem essa proteção.
+
+A aplicação não deve ser exposta à rede pública nem utilizada com dados reais de pacientes nesta etapa.
+
+Não existe alegação de conformidade certificada com a LGPD.
+
+---
+
+## Limitações clínicas
+
+O Sintomar é um projeto tecnológico de apoio à organização de informações clínicas.
+
+O sistema:
+
+- Não substitui profissionais de saúde.
+- Não realiza diagnóstico médico definitivo.
+- Não prescreve medicamentos.
+- Não determina tratamentos.
+- Não estima probabilidades clínicas validadas.
+- Não possui validação clínica suficiente para utilização assistencial.
+
+São necessárias avaliações independentes de segurança, privacidade, qualidade e desempenho clínico antes de qualquer implantação assistencial.
+
+## Roadmap
+
+Possíveis áreas de desenvolvimento futuro:
+
+- [ ] Aprimoramento da segurança e autenticação.
+- [ ] Criptografia integral do banco de dados.
+- [ ] Ampliação da biblioteca de referências.
+- [ ] Revisão independente do motor clínico.
+- [ ] Aprimoramento dos indicadores estatísticos.
+- [ ] Melhorias de acessibilidade.
+- [ ] Expansão dos relatórios.
+- [ ] Ampliação dos testes automatizados.
+- [ ] Documentação técnica do frontend.
+- [ ] Avaliação de requisitos regulatórios.
+
+## Referências
+
+- [Ministério da Saúde — Protocolos Clínicos e Diretrizes Terapêuticas](https://www.gov.br/saude/pt-br/assuntos/pcdt)
+- [Rename — Relação Nacional de Medicamentos Essenciais](https://bvsms.saude.gov.br/bvs/publicacoes/relacao_nacional_medicamentos_2024_2ed.pdf)
+- [ViaCEP](https://viacep.com.br/)
+- [Organização Mundial da Saúde](https://www.who.int/)
+
+## Contribuições
+
+Sugestões, melhorias e relatos de erros são bem-vindos.
+
+Ao relatar um problema, informe:
+
+- Sistema operacional.
+- Ambiente de execução.
+- Passos para reprodução.
+- Comportamento esperado.
+- Mensagens de erro.
+
+Nunca inclua dados pessoais, prontuários, bancos de dados ou chaves de criptografia.
+
+## Licença
+
+O código do Sintomar é disponibilizado sob a licença MIT.
+
+Consulte o arquivo [LICENSE](LICENSE).
+
+Dependências e materiais de terceiros permanecem sujeitos às respectivas licenças.
+
+A Rename incluída na distribuição possui condições próprias de licenciamento, incluindo restrições de uso comercial.
+
+## Autor
+
+**JCSM-Techno-Red**
+
+- [GitHub](https://github.com/JCSM-Techno-Red)
+
+Copyright © 2026 JCSM-Techno-Red.
+
+---
+
+**Sintomar — Tecnologia para organização de informações clínicas, com transparência sobre seus limites.**
