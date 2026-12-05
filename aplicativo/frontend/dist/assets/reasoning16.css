@@ -5,4 +5,3 @@
 .r16-content small{color:var(--texto-suave);line-height:1.45}
 .r16-content label{display:grid;gap:4px;font-weight:600;min-width:0}
 .r16-content select{width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--paper-raised);border:1px solid var(--linha-forte);padding:8px;border-radius:6px}
-.r16-origin{display:block;border-left:3px solid var(--linha-forte);padding:7px 9px;background:var(--paper-raised);border-radius:4px}

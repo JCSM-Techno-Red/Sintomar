@@ -74,7 +74,6 @@ with tempfile.TemporaryDirectory(prefix='sintomar-ui-') as data:
             page.get_by_label('Tipo de medição',exact=True).select_option('Capilar')
             page.get_by_role('button',name='Costas').click(); page.get_by_role('button',name='Frente').click()
             shot('avaliacao-claro'); page.locator('#theme-toggle').select_option('dark'); shot('avaliacao-escuro')
-            page.wait_for_timeout(250)  # CSS transition completes even without screenshot evidence.
             contrast_map=contrast(page.get_by_role('button',name='Costas',exact=True))
             print('Contraste controle Costas:',round(contrast_map,2),flush=True)
             assert contrast_map>=4.5

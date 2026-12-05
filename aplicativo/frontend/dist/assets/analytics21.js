@@ -1,30 +1,14 @@
 import {inicial} from "./rotulos201.js";
-import {createContinuity} from "./continuity23.js";
-import {createContextHistory} from "./context-history23.js";
-import {createPatientTabs} from "./patient-tabs23.js";
-import {createDocumentation} from "./documentation24.js";
 
 export function createAnalytics(React,api){
   const h=React.createElement;
-  const Continuity=createContinuity(React,api);
-  const ContextHistory=createContextHistory(React,api);
-  const {RecordDocumentation,LibraryDocumentation}=createDocumentation(React,api);
   const labels={pontuaram:"Pontuaram nas hipóteses exibidas",em_fichas:"Presentes no catálogo, sem pontos nos resultados exibidos",sem_vinculo:"Apenas registrados · sem vínculo de pontuação"};
   function Use({data}){
     if(!data)return null;
-    const p=data.proveniencia;
     return h("section",{className:"r16-panel"},h("div",{className:"r16-content"},
       h("h3",null,"Como os sintomas foram usados"),
       Object.entries(labels).map(([key,label])=>h("div",{key},h("strong",null,label),h("p",null,data[key].map(inicial).join(", ")||"Nenhum."))),
-      h("small",null,"Sinônimos selecionados são mostrados como registrados e contam uma única vez no cálculo."),
-      h("details",{className:"i24-provenance"},h("summary",null,"Rastreabilidade do registro"),p?
-        h(React.Fragment,null,h("p",null,"Metadados registrados junto da avaliação. Identificam a origem local, não uma validação científica."),
-          h("dl",{className:"i24-meta"},
-            ...[["Formato do registro",p.formato],["Versão do motor no resultado",p.versao_motor||"Sem resultado versionado"],["Origem", "Catálogo local"],["Termos presentes registrados",p.termos_presentes],["Grupos equivalentes presentes",p.grupos_presentes],["Termos negados registrados",p.termos_negados],["Grupos equivalentes negados",p.grupos_negados]].map(([label,value])=>h("div",{key:label},h("dt",null,label),h("dd",null,String(value))))),
-          h("dl",{className:"i24-hashes"},...[["Motor (SHA-256)",p.motor_sha256],["Catálogo (SHA-256)",p.catalogo_sha256],["Equivalências (SHA-256)",p.equivalencias_sha256]].map(([label,value])=>h("div",{key:label},h("dt",null,label),h("dd",null,h("code",null,value))))),
-          h("small",null,"As impressões digitais identificam os arquivos locais carregados na inicialização; não comprovam fonte clínica individual nem acurácia.")):
-        h("p",null,"Metadados de rastreabilidade não disponíveis neste registro anterior. Não foram atribuídos retroativamente.")),
-      h(RecordDocumentation,{data:data.resumo_documental})));
+      h("small",null,"Sinônimos selecionados são mostrados como registrados e contam uma única vez no cálculo.")));
   }
   const stamp=s=>new Date(s).toLocaleString("pt-BR");
   function Measurements({id}){
@@ -59,6 +43,5 @@ export function createAnalytics(React,api){
       listed.length>limit&&h("button",{className:"btn btn-secondary",onClick:()=>setLimit(limit+20)},"Ver mais medições"),
       h("small",null,"A temperatura usa o horário da avaliação. A glicemia usa o horário informado na medição.")));
   }
-  const PatientTabs=createPatientTabs(React,{Continuity,ContextHistory,Measurements});
-  return {Use,Measurements:PatientTabs,LibraryDocumentation};
+  return {Use,Measurements};
 }

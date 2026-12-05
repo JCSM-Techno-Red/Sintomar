@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """Endpoints de execução de diagnóstico e consulta de histórico."""
 import json
-from collections import Counter
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_HALF_UP
 from typing import List
@@ -15,8 +14,6 @@ from app.audit import AcaoAuditoria, registrar_auditoria
 from app.database import get_db
 from app.deps import obter_perfil_local
 from app.engine import engine, conceito
-from app.proveniencia24 import registrar_proveniencia
-from app.documentacao24 import resumo_documental
 from app.mapa_corporal import sintomas_das_regioes
 from app.pdf_export import gerar_pdf_diagnostico, gerar_png_mapa_corporal
 from app.utils import nome_arquivo_seguro
@@ -98,8 +95,6 @@ def executar_diagnostico(
     clinico = _registro_clinico(dados, sintomas_confirmados)
     if sintomas_confirmados:
         clinico["uso_sintomas"] = engine.explicar_uso(sintomas_confirmados, resultados)
-        clinico["uso_sintomas"]["proveniencia"] = registrar_proveniencia(sintomas_confirmados, clinico["sintomas_negados"], resultados)
-        clinico["uso_sintomas"]["resumo_documental"] = resumo_documental(dados, clinico, medidas, mapa_corporal_dicts)
     clinico["idade_no_atendimento"] = idade_medida(paciente.data_nascimento)[1]
     if dados.glicemia:
         clinico["glicemia"]=dados.glicemia.model_dump(mode="json")
@@ -175,121 +170,6 @@ def medicoes(paciente_id: str, request: Request, usuario=Depends(obter_perfil_lo
     registrar_auditoria(db, usuario=usuario, request=request, acao=AcaoAuditoria.VISUALIZAR,
                         sucesso=True, paciente_id=paciente_id, detalhe="Histórico de temperatura e glicemia.")
     return sorted(itens, key=lambda item:(item["horario"], item["id"]), reverse=True)
-
-
-def _snapshot_continuidade(registro):
-    clinico = json.loads(registro.registro_clinico) if registro.registro_clinico else {}
-    return schemas.AvaliacaoContinuity(
-        id=registro.id, data_hora=_utc(registro.data_hora),
-        sintomas=json.loads(registro.sintomas_selecionados),
-        sintomas_negados=clinico.get("sintomas_negados", []),
-        regioes_mapa_corporal=len(json.loads(registro.mapa_corporal)) if registro.mapa_corporal else 0,
-        antropometria=json.loads(registro.antropometria) if registro.antropometria else None,
-        temperatura_c=clinico.get("temperatura_c"), glicemia=clinico.get("glicemia"),
-    )
-
-
-def _consulta_continuidade(db, usuario, paciente_id):
-    paciente = db.query(models.Paciente).filter_by(id=paciente_id, usuario_id=usuario.id).first()
-    if not paciente:
-        raise HTTPException(404, detail="Paciente não encontrado.")
-    query = db.query(models.Diagnostico).filter_by(paciente_id=paciente.id, usuario_id=usuario.id)
-    return paciente, query
-
-
-@router.get("/continuidade/{paciente_id}", response_model=schemas.ContinuidadePaciente)
-def continuidade(paciente_id: str, request: Request, pagina: int = Query(1, ge=1),
-                 limite: int = Query(20, ge=1, le=50), inicio: datetime = Query(None),
-                 fim: datetime = Query(None), usuario=Depends(obter_perfil_local), db: Session=Depends(get_db)):
-    paciente, query = _consulta_continuidade(db, usuario, paciente_id)
-    if inicio and fim and _limite_utc(inicio) >= _limite_utc(fim):
-        raise HTTPException(422, detail="O início deve ser anterior ao fim.")
-    if inicio:
-        query = query.filter(models.Diagnostico.data_hora >= _limite_utc(inicio))
-    if fim:
-        query = query.filter(models.Diagnostico.data_hora < _limite_utc(fim))
-    total = query.count()
-    ordenado = query.order_by(models.Diagnostico.data_hora.desc(), models.Diagnostico.id.desc())
-    registros = ordenado.offset((pagina - 1) * limite).limit(limite).all() if (pagina-1)*limite < total else []
-    # Contagens documentais por avaliação, sem inferir presença quando não houve
-    # registro. A janela de recorrência é explícita e limitada a 500 avaliações.
-    presentes, negados = Counter(), Counter()
-    janela = ordenado.with_entities(models.Diagnostico.sintomas_selecionados, models.Diagnostico.registro_clinico).limit(500).all()
-    for sintomas, clinico in janela:
-        presentes.update({s.strip().casefold() for s in json.loads(sintomas) if s.strip()})
-        ficha = json.loads(clinico) if clinico else {}
-        negados.update({s.strip().casefold() for s in ficha.get("sintomas_negados", []) if s.strip()})
-    recorrentes = [schemas.SintomaRecorrente(nome=nome, presentes=n, negados=negados[nome])
-                   for nome,n in sorted(presentes.items(), key=lambda item:(-item[1],item[0])) if n>=2]
-    registrar_auditoria(db, usuario=usuario, request=request, acao=AcaoAuditoria.VISUALIZAR,
-                       sucesso=True, paciente_id=paciente.id, paciente_nome=paciente.nome,
-                       detalhe="Consulta da linha do tempo longitudinal.")
-    return schemas.ContinuidadePaciente(itens=[_snapshot_continuidade(r) for r in registros], total=total,
-                                       pagina=pagina, limite=limite, amostra_recorrencia=len(janela), recorrentes=recorrentes)
-
-
-@router.get("/continuidade/{paciente_id}/comparacao", response_model=schemas.ComparacaoAvaliacoes)
-def comparar_avaliacoes(paciente_id: str, primeira: str, segunda: str, request: Request,
-                      usuario=Depends(obter_perfil_local), db: Session=Depends(get_db)):
-    paciente, query = _consulta_continuidade(db, usuario, paciente_id)
-    if primeira == segunda:
-        raise HTTPException(422, detail="Selecione duas avaliações diferentes.")
-    registros = {r.id:r for r in query.filter(models.Diagnostico.id.in_([primeira, segunda])).all()}
-    if primeira not in registros or segunda not in registros:
-        raise HTTPException(404, detail="Avaliação não encontrada para este paciente.")
-    registrar_auditoria(db, usuario=usuario, request=request, acao=AcaoAuditoria.VISUALIZAR,
-                       sucesso=True, paciente_id=paciente.id, paciente_nome=paciente.nome,
-                       detalhe="Comparação documental de avaliações salvas.")
-    return schemas.ComparacaoAvaliacoes(primeira=_snapshot_continuidade(registros[primeira]), segunda=_snapshot_continuidade(registros[segunda]))
-
-
-_GRUPOS_CONTEXTO = {
-    "alergias": ("alergias",),
-    "medicamentos": ("medicamentos_em_uso",),
-    "antecedentes": ("condicoes_preexistentes", "historico_familiar", "cirurgias_anteriores", "historico_lesoes"),
-    "exposicoes_habitos": ("exposicoes", "habitos"),
-    "anotacoes": ("observacoes",),
-}
-_TODOS_CAMPOS = tuple(campo for grupo in _GRUPOS_CONTEXTO.values() for campo in grupo)
-
-
-@router.get("/continuidade/{paciente_id}/contexto", response_model=schemas.HistoricoContextoPaciente)
-def historico_contexto(paciente_id: str, request: Request,
-                      categoria: schemas.CategoriaContexto = Query("todas"), pagina: int = Query(1, ge=1),
-                      limite: int = Query(20, ge=1, le=50), inicio: datetime = Query(None),
-                      fim: datetime = Query(None), usuario=Depends(obter_perfil_local), db: Session=Depends(get_db)):
-    """Projeção documental dos campos já salvos, sem inferir estado clínico atual.
-
-    A janela é explícita (até 500 avaliações recentes do período). Valores
-    ausentes não viram declarações negativas e o texto original é preservado.
-    """
-    paciente, query = _consulta_continuidade(db, usuario, paciente_id)
-    if inicio and fim and _limite_utc(inicio) >= _limite_utc(fim):
-        raise HTTPException(422, detail="O início deve ser anterior ao fim.")
-    if inicio:
-        query = query.filter(models.Diagnostico.data_hora >= _limite_utc(inicio))
-    if fim:
-        query = query.filter(models.Diagnostico.data_hora < _limite_utc(fim))
-    total = query.count()
-    registros = query.with_entities(models.Diagnostico.id, models.Diagnostico.data_hora,
-                                   models.Diagnostico.registro_clinico).order_by(
-        models.Diagnostico.data_hora.desc(), models.Diagnostico.id.desc()).limit(500).all()
-    campos = _TODOS_CAMPOS if categoria == "todas" else _GRUPOS_CONTEXTO[categoria]
-    itens = []
-    for ident, horario, conteudo in registros:
-        clinico = json.loads(conteudo) if conteudo else {}
-        contexto = clinico.get("contexto_clinico") or {}
-        declaracoes = [schemas.DeclaracaoContexto(campo=campo, texto=contexto[campo])
-                       for campo in campos if isinstance(contexto.get(campo), str) and contexto[campo].strip()]
-        if declaracoes:
-            itens.append(schemas.ContextoHistoricoItem(avaliacao_id=ident, data_hora=_utc(horario), campos=declaracoes))
-    offset = (pagina-1)*limite
-    registrar_auditoria(db, usuario=usuario, request=request, acao=AcaoAuditoria.VISUALIZAR,
-                       sucesso=True, paciente_id=paciente.id, paciente_nome=paciente.nome,
-                       detalhe="Consulta do histórico documental do contexto clínico.")
-    return schemas.HistoricoContextoPaciente(itens=itens[offset:offset+limite], categoria=categoria,
-                                            total_avaliacoes=total, avaliadas=len(registros), total_com_registro=len(itens),
-                                            pagina=pagina, limite=limite)
 
 
 @router.get("/historico", response_model=List[schemas.DiagnosticoHistoricoItem])

@@ -1,6 +1,6 @@
-"""Compare a synthetic V24 RC3 installation with a final V24 copy, never production data.
+"""Compare a synthetic V21 installation with a V22 copy, never production data.
 
-Usage: python -B tests/test_release.py <path to extracted V24 RC3 aplicativo>
+Usage: python -B tests/test_release.py <path to extracted V21 aplicativo>
 """
 import contextlib, hashlib, json, os, shutil, sqlite3, statistics, subprocess, sys, tempfile, threading, time
 from pathlib import Path
@@ -54,7 +54,7 @@ def main():
                 p=request(url,'/api/pacientes',{'nome':f'Paciente Sintético {i:03}','data_nascimento':'29/02/2000','telefone':'(11) 91234-5678','cep':'12345-678'})
                 if i==0:
                     patient=p
-                    diag=request(url,'/api/diagnostico/executar',{'paciente_id':p['id'],'peso_kg':70,'altura_cm':175,'contexto_clinico':{'alergias':'Declaração fictícia RC1','observacoes':'Anotação fictícia RC1'},'glicemia':{'valor':95,'contexto':'Jejum','tipo':'Capilar','horario':'2026-11-30T09:00:00-03:00'}})
+                    diag=request(url,'/api/diagnostico/executar',{'paciente_id':p['id'],'peso_kg':70,'altura_cm':175,'glicemia':{'valor':95,'contexto':'Jejum','tipo':'Capilar','horario':'2026-11-30T09:00:00-03:00'}})
             old={path:measure(url,path) for path in ('/api/pacientes','/api/pacientes?'+urlencode({'busca':'Sintético 050'}),'/api/diagnostico/historico','/api/biblioteca')}
         original_hash=sha(original/'sintomar.db'); original_key=sha(original/'chave.key')
         shutil.copytree(original,copied)
@@ -64,17 +64,12 @@ def main():
             patients=request(url,'/api/pacientes'); assert len(patients)==100
             got=request(url,'/api/pacientes/'+patient['id']); assert got['telefone']==patient['telefone'] and got['nome']==patient['nome']
             got_diag=request(url,'/api/diagnostico/historico/'+diag['id']); assert got_diag['glicemia']==diag['glicemia'] and got_diag['antropometria']==diag['antropometria']
-            context=request(url,'/api/diagnostico/continuidade/'+patient['id']+'/contexto')
-            assert context['total_com_registro']==1 and context['itens'][0]['avaliacao_id']==diag['id']
-            assert {f['campo']:f['texto'] for f in context['itens'][0]['campos']}=={'alergias':'Declaração fictícia RC1','observacoes':'Anotação fictícia RC1'}
-            with urlopen(url+'/api/pacientes/'+patient['id']+'/prontuario/pdf?confirmacao=true&incluir_contexto=true') as pdf:
-                assert pdf.headers.get('Cache-Control')=='no-store' and pdf.read(4)==b'%PDF'
             new={path:measure(url,path) for path in old}
         assert sha(original/'sintomar.db')==original_hash and sha(original/'chave.key')==original_key
         with contextlib.closing(sqlite3.connect(copied/'sintomar.db')) as db:
             assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
             rev=db.execute('SELECT version_num FROM alembic_version').fetchone()[0]
-        print('Cópia RC3 -> V24 final: 100 cadastros, medição, contexto e exportação longitudinal, integridade, original preservado; revisão',rev)
+        print('Cópia V21 -> V22: 100 cadastros, medição, integridade, original preservado; revisão',rev)
         # Exercise the real migration path in another disposable copy only.
         legacy=tmp/'legacy'; shutil.copytree(original,legacy)
         migration_env={**os.environ,'DATABASE_URL':'sqlite:///'+(legacy/'sintomar.db').as_posix(),
@@ -102,8 +97,8 @@ def main():
             assert run.returncode!=0 and 'chave.key' in run.stderr,kind
             assert sha(fixture/'sintomar.db')==before
         print('Chave ausente, incorreta ou inválida: abertura interrompida, bancos fictícios intactos; no-store OK')
-        print('Inicialização RC3/V24 final (s):',round(start21,2),round(start22,2))
+        print('Inicialização V21/V22 (s):',round(start21,2),round(start22,2))
         print('Rotas (mediana ms, máximo ms, registros):')
-        for path in old: print(path, 'RC3',old[path], 'V24 final',new[path])
+        for path in old: print(path, 'V21',old[path], 'V22',new[path])
 
 if __name__=='__main__':main()

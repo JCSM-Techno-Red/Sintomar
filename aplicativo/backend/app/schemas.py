@@ -227,48 +227,10 @@ class ResultadoDoenca(BaseModel):
     pontuacao_maxima: float
 
 
-class ProvenienciaAvaliacao(BaseModel):
-    formato: Literal["24.1"]
-    origem: Literal["catalogo_local"]
-    versao_motor: Optional[str] = None
-    motor_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    catalogo_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    equivalencias_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
-    termos_presentes: int = Field(ge=0)
-    grupos_presentes: int = Field(ge=0)
-    termos_negados: int = Field(ge=0)
-    grupos_negados: int = Field(ge=0)
-    negados_normalizados: list[str] = Field(default_factory=list)
-
-
-class ResumoDocumental(BaseModel):
-    caracterizacoes_registradas: int = Field(ge=0)
-    campos_contexto_registrados: int = Field(ge=0,le=9)
-    medidas_registradas: list[Literal["peso","altura","temperatura","glicemia"]]
-    regioes_mapa_registradas: int = Field(ge=0)
-
-
-class InventarioDocumental(BaseModel):
-    fichas_motor: int
-    fichas_motor_com_fonte_explicita: int
-    fichas_biblioteca: int
-    biblioteca_com_fonte: int
-    biblioteca_com_url: int
-    biblioteca_com_origem: int
-    biblioteca_com_data: int
-    biblioteca_metadados_completos: int
-    data_declarada_min: Optional[date] = None
-    data_declarada_max: Optional[date] = None
-    vinculo_motor_verificado: Literal[False] = False
-    fontes_verificadas_externamente: Literal[False] = False
-
-
 class UsoSintomas(BaseModel):
     pontuaram: list[str]
     em_fichas: list[str]
     sem_vinculo: list[str]
-    proveniencia: Optional[ProvenienciaAvaliacao] = None
-    resumo_documental: Optional[ResumoDocumental] = None
 
 class DiagnosticoResultado(BaseModel):
     uso_sintomas: Optional[UsoSintomas] = None
@@ -298,63 +260,6 @@ class DiagnosticoHistoricoItem(BaseModel):
     top_porcentagem: Optional[float] = None
     data_hora: datetime
     regioes_mapa_corporal: int = 0
-
-
-class AvaliacaoContinuity(BaseModel):
-    id: str
-    data_hora: datetime
-    sintomas: list[str] = Field(default_factory=list)
-    sintomas_negados: list[str] = Field(default_factory=list)
-    regioes_mapa_corporal: int = 0
-    antropometria: Optional[Antropometria] = None
-    temperatura_c: Optional[float] = None
-    glicemia: Optional[Glicemia] = None
-
-
-class SintomaRecorrente(BaseModel):
-    nome: str
-    presentes: int
-    negados: int
-
-
-class ContinuidadePaciente(BaseModel):
-    itens: list[AvaliacaoContinuity]
-    total: int
-    pagina: int
-    limite: int
-    amostra_recorrencia: int
-    recorrentes: list[SintomaRecorrente]
-
-
-class ComparacaoAvaliacoes(BaseModel):
-    primeira: AvaliacaoContinuity
-    segunda: AvaliacaoContinuity
-
-
-CategoriaContexto = Literal["todas", "alergias", "medicamentos", "antecedentes", "exposicoes_habitos", "anotacoes"]
-CampoContexto = Literal["alergias", "medicamentos_em_uso", "condicoes_preexistentes", "historico_familiar",
-                        "cirurgias_anteriores", "historico_lesoes", "exposicoes", "habitos", "observacoes"]
-
-
-class DeclaracaoContexto(BaseModel):
-    campo: CampoContexto
-    texto: str
-
-
-class ContextoHistoricoItem(BaseModel):
-    avaliacao_id: str
-    data_hora: datetime
-    campos: list[DeclaracaoContexto]
-
-
-class HistoricoContextoPaciente(BaseModel):
-    itens: list[ContextoHistoricoItem]
-    categoria: CategoriaContexto
-    total_avaliacoes: int
-    avaliadas: int
-    total_com_registro: int
-    pagina: int
-    limite: int
 
 
 # ========== SINTOMAS / DOENÇAS (catálogo) ==========

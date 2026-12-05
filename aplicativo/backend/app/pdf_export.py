@@ -9,7 +9,7 @@ from xml.sax.saxutils import escape
 from pathlib import Path
 from PIL import Image as PillowImage, ImageDraw
 from reportlab.graphics.shapes import Image as DrawingImage
-from datetime import datetime, timezone
+from datetime import datetime
 from typing import List, Dict, Optional
 
 from reportlab.lib.pagesizes import A4
@@ -17,7 +17,7 @@ from reportlab.lib.units import cm
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import (
-    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable, KeepTogether
+    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, HRFlowable
 )
 from reportlab.lib.enums import TA_CENTER, TA_LEFT
 from reportlab.graphics.shapes import Drawing, Rect, Circle, Ellipse, String, Polygon
@@ -241,8 +241,8 @@ def gerar_png_mapa_corporal(mapa_corporal: List[Dict]) -> bytes:
 
 def _cabecalho(elementos, titulo: str, subtitulo: str):
     elementos.append(Paragraph("Sintomar", ESTILO_TITULO))
-    elementos.append(Paragraph(escape(titulo), ESTILO_SUBTITULO))
-    elementos.append(Paragraph(escape(subtitulo), ESTILO_SUBTITULO))
+    elementos.append(Paragraph(titulo, ESTILO_SUBTITULO))
+    elementos.append(Paragraph(subtitulo, ESTILO_SUBTITULO))
     elementos.append(HRFlowable(width="100%", color=COR_LINHA, thickness=1, spaceAfter=4))
 
 
@@ -459,7 +459,7 @@ def gerar_pdf_ficha_paciente(paciente, historico: Optional[List[Dict]] = None) -
 
     def secao_tabela(titulo: str, campos: List[tuple]):
         elementos.append(Paragraph(titulo, ESTILO_SECAO))
-        linhas = [[rotulo, Paragraph(escape(str(valor or "—")).replace("\n", "<br/>"), ESTILO_CORPO)] for rotulo, valor in campos]
+        linhas = [[rotulo, valor or "—"] for rotulo, valor in campos]
         tabela = Table(linhas, colWidths=[5 * cm, 11.5 * cm])
         tabela.setStyle(TableStyle([
             ("FONTSIZE", (0, 0), (-1, -1), 9.5),
@@ -501,19 +501,17 @@ def gerar_pdf_ficha_paciente(paciente, historico: Optional[List[Dict]] = None) -
 
     if paciente.observacoes:
         elementos.append(Paragraph("Observações", ESTILO_SECAO))
-        elementos.append(Paragraph(escape(paciente.observacoes).replace("\n", "<br/>"), ESTILO_CORPO))
+        elementos.append(Paragraph(paciente.observacoes, ESTILO_CORPO))
 
     if historico:
-        titulo_historico=Paragraph("Histórico recente de diagnósticos", ESTILO_SECAO)
-        aviso_historico=ParagraphStyle("AvisoHistoricoFicha",parent=ESTILO_CORPO,keepWithNext=True,spaceAfter=6)
-        aviso_historico=Paragraph("Hipóteses não confirmadas; o índice de compatibilidade não estima probabilidade diagnóstica.", aviso_historico)
-        dados_hist = [["Data", "Hipótese principal", "Compatibilidade"]]
+        elementos.append(Paragraph("Histórico recente de diagnósticos", ESTILO_SECAO))
+        dados_hist = [["Data", "Diagnóstico principal", "Compatibilidade"]]
         for h in historico[:15]:
             data_fmt = h["data_hora"].strftime("%d/%m/%Y %H:%M") if hasattr(h["data_hora"], "strftime") else str(h["data_hora"])
             pct = f"{h['top_porcentagem']:.1f}%" if h.get("top_porcentagem") is not None else "—"
-            dados_hist.append([data_fmt, Paragraph(escape(h.get("top_resultado") or "—"), ESTILO_CORPO), pct])
+            dados_hist.append([data_fmt, h.get("top_resultado") or "—", pct])
 
-        tabela_hist = Table(dados_hist, colWidths=[4.5 * cm, 8.5 * cm, 3.5 * cm], repeatRows=1)
+        tabela_hist = Table(dados_hist, colWidths=[4.5 * cm, 8.5 * cm, 3.5 * cm])
         tabela_hist.setStyle(TableStyle([
             ("BACKGROUND", (0, 0), (-1, 0), COR_PETROLEO),
             ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
@@ -525,7 +523,7 @@ def gerar_pdf_ficha_paciente(paciente, historico: Optional[List[Dict]] = None) -
             ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
             ("LEFTPADDING", (0, 0), (-1, -1), 8),
         ]))
-        elementos.append(KeepTogether([titulo_historico,aviso_historico,tabela_hist]))
+        elementos.append(tabela_hist)
 
     elementos.append(Spacer(1, 10))
     status_hex = "#3F7D58" if paciente.ativo else "#5B5648"
@@ -535,86 +533,5 @@ def gerar_pdf_ficha_paciente(paciente, historico: Optional[List[Dict]] = None) -
     ))
 
     _rodape_disclaimer(elementos)
-    def numerar_ficha(canvas, documento):
-        canvas.saveState();canvas.setFont("Helvetica",8);canvas.setFillColor(COR_TEXTO_SUAVE)
-        if documento.page>1:
-            canvas.drawString(2*cm,A4[1]-1*cm,"Sintomar - Ficha do paciente | "+paciente.nome[:75])
-        canvas.drawString(2*cm,1*cm,"Sintomar - Documento de demonstração")
-        canvas.drawRightString(A4[0]-2*cm,1*cm,f"Página {documento.page}")
-        canvas.restoreState()
-    doc.build(elementos,onFirstPage=numerar_ficha,onLaterPages=numerar_ficha)
-    return buffer.getvalue()
-
-
-def gerar_pdf_prontuario_longitudinal(paciente_nome: str, registros: list[dict], total: int,
-                                     inicio=None, fim=None, incluir_contexto: bool = False) -> bytes:
-    """Relatório documental, limitado às avaliações selecionadas e sem inferência."""
-    buffer = io.BytesIO()
-    doc = SimpleDocTemplate(buffer, pagesize=A4, topMargin=1.7*cm, bottomMargin=1.8*cm,
-                            leftMargin=1.9*cm, rightMargin=1.9*cm, title="Acompanhamento longitudinal - Sintomar")
-    elementos = []
-    def stamp(value):
-        if value is None:
-            return "Sem limite"
-        if isinstance(value, str):
-            value = datetime.fromisoformat(value.replace("Z", "+00:00"))
-        value = value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
-        return value.strftime("%d/%m/%Y %H:%M:%S UTC")
-    def plain(value):
-        return escape(str(value)).replace("\r\n", "\n").replace("\n", "<br/>")
-    def note(label,value):
-        elementos.append(Paragraph(f"<b>{label}:</b> {plain(value)}", ESTILO_CORPO))
-    def measure(value,unit):
-        return "Sem registro" if value is None else f"{value:g}".replace(".",",")+" "+unit
-    def list_text(items):
-        return ", ".join(inicial(s) for s in (items or [])) or "Sem registro"
-    context_labels = {"alergias":"Alergias relatadas", "medicamentos_em_uso":"Medicamentos informados",
-                      "condicoes_preexistentes":"Condições preexistentes", "historico_familiar":"Histórico familiar",
-                      "cirurgias_anteriores":"Cirurgias anteriores", "historico_lesoes":"Histórico de lesões",
-                      "exposicoes":"Exposições relevantes", "habitos":"Hábitos relevantes", "observacoes":"Observações do profissional"}
-    _cabecalho(elementos, "Acompanhamento longitudinal - V23 Continuity", "Paciente: " + paciente_nome)
-    elementos.append(Paragraph("CONFIDENCIAL - DEMONSTRAÇÃO", ESTILO_SECAO))
-    note("Período", f"{stamp(inicio)} até {stamp(fim)} (fim exclusivo, quando informado)")
-    note("Abrangência", f"{len(registros)} de {total} avaliações mais recentes no período")
-    note("Contexto clínico", "Incluído por solicitação" if incluir_contexto else "Não incluído")
-    elementos.append(Spacer(1, 7))
-    elementos.append(Paragraph("Documento de registros salvos, sem validação diagnóstica. Campos ausentes não significam normalidade ou negação. A edição local não autentica profissionais. Restrinja o compartilhamento e armazenamento.", ESTILO_CORPO))
-    if len(registros)<total:
-        elementos.append(Paragraph("A exportação está limitada à quantidade selecionada. Para consultar registros mais antigos, restrinja o período.", ESTILO_CORPO))
-    if not registros:
-        elementos.append(Paragraph("Nenhuma avaliação registrada no período selecionado.", ESTILO_SECAO))
-    for item in registros:
-        elementos.append(Paragraph("Avaliação - " + plain(stamp(item["data_hora"])), ESTILO_SECAO))
-        note("Identificador de origem", item["id"])
-        note("Sintomas presentes", list_text(item.get("sintomas")))
-        note("Sintomas explicitamente negados", list_text(item.get("sintomas_negados")))
-        note("Regiões marcadas no mapa", item.get("regioes", 0))
-        antropometria=item.get("antropometria") or {}
-        note("Medidas", " | ".join(f"{label}: {measure(antropometria.get(key),unit)}" for label,key,unit in
-                    [("Peso","peso_kg","kg"),("Altura","altura_cm","cm"),("IMC","imc","kg/m²")]))
-        note("Temperatura",measure(item.get("temperatura_c"),"°C"))
-        glicemia=item.get("glicemia")
-        if glicemia:
-            note("Glicemia",f"{measure(glicemia.get('valor'),'mg/dL')} | {glicemia.get('contexto') or 'Sem registro'} | {glicemia.get('tipo') or 'Sem registro'}")
-            note("Horário da glicemia", stamp(glicemia.get("horario")))
-        else:
-            note("Glicemia", "Sem registro")
-        if incluir_contexto:
-            contexto=item.get("contexto") or {}
-            elementos.append(Paragraph("Contexto declarado nesta avaliação (não confirma situação atual)", ESTILO_SUBSECAO_CLINICA))
-            presentes=[(label,contexto[key]) for key,label in context_labels.items() if isinstance(contexto.get(key),str) and contexto[key].strip()]
-            if presentes:
-                for label,value in presentes:note(label,value)
-            else:
-                elementos.append(Paragraph("Sem contexto registrado.", ESTILO_CORPO))
-        elementos.append(Spacer(1,8))
-        elementos.append(HRFlowable(width="100%", color=COR_LINHA, thickness=.5, spaceAfter=3))
-    def numerar(canvas, documento):
-        canvas.saveState();canvas.setFont("Helvetica",8);canvas.setFillColor(COR_TEXTO_SUAVE)
-        if documento.page>1:
-            canvas.drawString(1.9*cm,A4[1]-.8*cm,"Acompanhamento longitudinal | "+paciente_nome[:75])
-        canvas.drawString(1.9*cm,.9*cm,"Sintomar V23 - Documento de demonstração")
-        canvas.drawRightString(A4[0]-1.9*cm,.9*cm,f"Página {documento.page}")
-        canvas.restoreState()
-    doc.build(elementos,onFirstPage=numerar,onLaterPages=numerar)
+    doc.build(elementos)
     return buffer.getvalue()

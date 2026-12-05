@@ -1,23 +1,7 @@
 import {inicial} from "./rotulos201.js";
 const synonyms = {"cefaleia": "dor de cabeça", "cefaleia intensa": "dor de cabeça intensa", "cefaleia latejante": "dor de cabeça latejante", "mialgia": "dor muscular", "artralgia": "dor articular", "edema articular": "inchaço articular", "dor retro-orbital": "dor atrás dos olhos"};
-const concept = s => {const term=s.trim().toLowerCase();return synonyms[term] ?? term;};
+const concept = s => synonyms[s.toLowerCase()] ?? s.toLowerCase();
 const number = new Intl.NumberFormat("pt-BR", {maximumFractionDigits: 2});
-
-// Documentary partition of the already-saved lists, not a score calculation.
-export function splitStoredTerms(result,denied=[],proveniencia=null){
-    const persisted=result.versao_motor==="19"&&Array.isArray(proveniencia?.negados_normalizados);
-    const normalized=persisted?proveniencia.negados_normalizados:result.versao_motor==="19"?denied.map(concept):denied;
-    const negative=new Set(normalized);
-    const matches=s=>result.versao_motor==="19"&&!persisted?negative.has(concept(s)):negative.has(s);
-    const missing=result.sintomas_faltantes;
-    return {negados:missing.filter(matches),semRegistro:missing.filter(s=>!matches(s)),origem:persisted?"gravada":result.versao_motor==="19"?"legado_equivalencias":"legado_literal"};
-}
-
-// A previous selection cannot reference indexes outside a replacement list.
-export function validComparisonPair(pair,length){
-    if(length<2)return null;
-    return Array.isArray(pair)&&pair.length===2&&pair.every(i=>Number.isInteger(i)&&i>=0&&i<length)&&pair[0]!==pair[1]?pair:[0,1];
-}
 
 export function createReasoning(React) {
   const h = React.createElement;
@@ -39,38 +23,36 @@ export function createReasoning(React) {
         value.map(s=>h("button",{key:s,type:"button",className:"btn btn-secondary",disabled,onClick:()=>onChange(value.filter(x=>x!==s))},"Remover: "+inicial(s))),
         h("small",null,"Registre aqui somente o que foi perguntado e negado. A pontuação usa os sintomas presentes.")));
   }
-  function Evidence({result, denied=[], proveniencia=null}) {
-    const {negados:absent,semRegistro:unknown,origem}=splitStoredTerms(result,denied,proveniencia);
+  function Evidence({result, denied=[]}) {
+    const isDenied=s=>result.versao_motor==="19" ? denied.some(name=>concept(name)===concept(s)) : denied.includes(s);
+    const absent=result.sintomas_faltantes.filter(isDenied);
+    const unknown=result.sintomas_faltantes.filter(s=>!isDenied(s));
     return h("details", {className:"r16-panel"},
       h("summary", null, "Como o índice foi calculado?"),
       h("div", {className:"r16-content"},
-        h("p", null, "Pontuação registrada nesta avaliação: ", h("b", null, number.format(result.pontuacao_bruta)),
-          " de ", h("b", null, number.format(result.pontuacao_maxima)), " pontos do catálogo para esta hipótese."),
+        h("p", null, "Os sintomas selecionados somam ", h("b", null, number.format(result.pontuacao_bruta)),
+          " de ", h("b", null, number.format(result.pontuacao_maxima)), " pontos possíveis para esta hipótese. Cada sintoma tem um peso no catálogo."),
         result.versao_motor==="19" && h("small",null,"Motor 19 · Termos equivalentes são agrupados pelo maior peso da ficha."),
-        !result.versao_motor && h("small",null,"Versão do motor não informada neste registro."),
         group("Sintomas selecionados que pontuaram", result.sintomas_correspondentes, "Nenhum."),
         group("Explicitamente negados nesta hipótese", absent, "Nenhum registrado."),
-        group("Sintomas da hipótese sem informação", unknown, "Nenhum item nesta lista gravada."),
-        h("small",{className:"r16-origin"},origem==="gravada"?"Apresentação baseada nas equivalências gravadas na avaliação.":origem==="legado_equivalencias"?"Registro anterior: apresentação com o vocabulário compatível disponível, sem metadado de equivalência gravado.":"Registro anterior: apresentação literal, sem metadado de equivalência gravado."),
+        group("Sintomas da hipótese sem informação", unknown, "Todos têm registro."),
         h("small", null, "Um sintoma sem registro pode estar presente ou ausente. O índice expressa compatibilidade com o catálogo e não estima a probabilidade de diagnóstico.")));
   }
 
   function Comparison({results}) {
     const [pair, setPair] = React.useState([0,1]);
-    const active=validComparisonPair(pair,results.length);
-    React.useEffect(()=>{if(active&&(active[0]!==pair[0]||active[1]!==pair[1]))setPair(active);},[results.length,pair[0],pair[1]]);
-    if (!active) return null;
-    const [a,b] = active.map(index => results[index]);
+    if (results.length < 2) return null;
+    const [a,b] = pair.map(index => results[index]);
     const matches = new Set(b.sintomas_correspondentes);
     const first = new Set(a.sintomas_correspondentes);
     function select(slot) {
       return h("label", null, "Hipótese " + (slot+1), h("select", {
-        value:active[slot], onChange:event=>{
-          const next=active.slice();
+        value:pair[slot], onChange:event=>{
+          const next=pair.slice();
           next[slot]=Number(event.target.value);
           setPair(next);
         }
-      }, results.map((r,i)=>h("option", {key:i,value:i,disabled:i===active[1-slot]},r.doenca))));
+      }, results.map((r,i)=>h("option", {key:i,value:i,disabled:i===pair[1-slot]},r.doenca))));
     }
     return h("details", {className:"r16-panel r16-compare"},
       h("summary", null, "Comparar duas hipóteses"),
@@ -79,7 +61,7 @@ export function createReasoning(React) {
         group("Sintomas selecionados que pontuam nas duas", a.sintomas_correspondentes.filter(s=>matches.has(s)), "Nenhum em comum."),
         group("Pontuam apenas em " + a.doenca, a.sintomas_correspondentes.filter(s=>!matches.has(s)), "Nenhum entre os selecionados."),
         group("Pontuam apenas em " + b.doenca, b.sintomas_correspondentes.filter(s=>!first.has(s)), "Nenhum entre os selecionados."),
-        h("small", null, "A comparação usa somente as listas de termos correspondentes gravadas neste atendimento. Não recalcula pontuações nem estabelece prioridade ou diagnóstico.")));
+        h("small", null, "A comparação considera somente estas duas hipóteses e os sintomas selecionados nesta avaliação.")));
   }
   return {Evidence, Comparison, Denied};
 }
