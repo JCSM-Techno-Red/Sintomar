@@ -7,6 +7,7 @@ from app import models, schemas
 from app.database import get_db
 from app.deps import obter_perfil_local
 from app.engine import engine
+from app.documentacao24 import inventario_documental
 
 router = APIRouter(tags=["Catálogo & Estatísticas"])
 
@@ -52,6 +53,12 @@ def obter_estatisticas(
 @router.get("/biblioteca", response_model=list[schemas.FichaBiblioteca])
 def listar_biblioteca(db: Session = Depends(get_db)):
     return db.query(models.CondicaoReferencia).order_by(models.CondicaoReferencia.nome).all()
+
+
+@router.get("/biblioteca/documentacao", response_model=schemas.InventarioDocumental)
+def documentacao_biblioteca(db: Session = Depends(get_db)):
+    rows=db.query(models.CondicaoReferencia.fonte,models.CondicaoReferencia.origem,models.CondicaoReferencia.data_consulta).all()
+    return inventario_documental(rows)
 
 @router.get("/biblioteca/acervo")
 def consultar_acervo(db: Session = Depends(get_db)):

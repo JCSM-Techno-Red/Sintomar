@@ -33,7 +33,7 @@ async def _ciclo_de_vida(app: FastAPI):
 app = FastAPI(
     title="Sintomar API",
     description="API de auxílio a diagnóstico médico baseado em sintomas, com gestão de pacientes locais.",
-    version="23.0.0",
+    version="24.0.0",
     lifespan=_ciclo_de_vida,
 )
 
