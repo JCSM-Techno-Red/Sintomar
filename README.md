@@ -15,18 +15,80 @@ O Sintomar é um sistema experimental que funciona localmente no computador, com
 
 O objetivo do Sintomar é experimentar formas de organizar informações e apresentar recursos de consulta e acompanhamento em um ambiente local. A interface oferece temas, navegação por teclado e uma alternativa de demonstração isolada.
 
-![Tela inicial do Sintomar em uma edição anterior](screenshots/inicio.jpeg)
+![Tela inicial do Sintomar](screenshots/01-inicio.png)
+
+Capturas da edição atual, feitas em uma demonstração isolada, exclusivamente com dados fictícios. Clique na imagem para ampliar.
+
+### Galeria de telas
 
 <details>
-<summary>Mais imagens da interface (edições anteriores)</summary>
+<summary>Cadastros e ficha do paciente (7 telas)</summary>
 
-| Histórico | Biblioteca |
+| Pacientes | Novo cadastro |
 | --- | --- |
-| ![Histórico](screenshots/historico.jpeg) | ![Biblioteca](screenshots/biblioteca.jpeg) |
-
-Outras imagens: [cadastros](screenshots/pacientes.jpeg), [avaliação](screenshots/avaliacao.jpeg), [estatísticas](screenshots/estatisticas.jpeg) e [relatórios](screenshots/relatorio.jpeg).
+| [![Pacientes](screenshots/02-pacientes.png)](screenshots/02-pacientes.png) | [![Novo cadastro](screenshots/03-novo-cadastro.png)](screenshots/03-novo-cadastro.png) |
+| **Ficha — Atendimentos** | **Ficha — Medidas** |
+| [![Atendimentos](screenshots/04-ficha-atendimentos.png)](screenshots/04-ficha-atendimentos.png) | [![Medidas](screenshots/05-ficha-medidas.png)](screenshots/05-ficha-medidas.png) |
+| **Ficha — Contexto clínico** | **Ficha — Cadastro** |
+| [![Contexto clínico](screenshots/06-ficha-contexto.png)](screenshots/06-ficha-contexto.png) | [![Cadastro](screenshots/07-ficha-cadastro.png)](screenshots/07-ficha-cadastro.png) |
+| **Ficha — Exportação** | |
+| [![Exportação](screenshots/08-ficha-exportacao.png)](screenshots/08-ficha-exportacao.png) | |
 
 </details>
+
+<details>
+<summary>Avaliação, mapa corporal e histórico (5 telas)</summary>
+
+| Avaliação | Avaliação com cadastro selecionado |
+| --- | --- |
+| [![Avaliação](screenshots/09-avaliacao.png)](screenshots/09-avaliacao.png) | [![Avaliação com cadastro](screenshots/10-avaliacao-cadastro-selecionado.png)](screenshots/10-avaliacao-cadastro-selecionado.png) |
+| **Histórico** | **Detalhe do registro** |
+| [![Histórico](screenshots/12-historico.png)](screenshots/12-historico.png) | [![Detalhe do registro](screenshots/13-detalhe-registro.png)](screenshots/13-detalhe-registro.png) |
+
+**Mapa corporal interativo**
+
+<img src="screenshots/11-mapa-corporal.png" width="250" alt="Mapa corporal interativo com seletores de modelo e vista">
+
+</details>
+
+<details>
+<summary>Biblioteca, estatísticas e gestão (6 telas)</summary>
+
+| Biblioteca | Estatísticas |
+| --- | --- |
+| [![Biblioteca](screenshots/14-biblioteca.png)](screenshots/14-biblioteca.png) | [![Estatísticas](screenshots/15-estatisticas.png)](screenshots/15-estatisticas.png) |
+| **Gestão de turno** | **Central de revisão** |
+| [![Gestão de turno](screenshots/16-gestao-de-turno.png)](screenshots/16-gestao-de-turno.png) | [![Central de revisão](screenshots/17-central-de-revisao.png)](screenshots/17-central-de-revisao.png) |
+| **Gestão local** | **Atividade de registros** |
+| [![Gestão local](screenshots/18-gestao-local.png)](screenshots/18-gestao-local.png) | [![Atividade de registros](screenshots/19-atividade-de-registros.png)](screenshots/19-atividade-de-registros.png) |
+
+</details>
+
+<details>
+<summary>Academia, guia, visita e acessibilidade (6 telas)</summary>
+
+| Guia da demonstração | Academia Sintomar |
+| --- | --- |
+| [![Guia](screenshots/20-guia.png)](screenshots/20-guia.png) | [![Academia](screenshots/21-academia-sintomar.png)](screenshots/21-academia-sintomar.png) |
+| **Academia — Exercício de revisão** | **Visita guiada** |
+| [![Exercício de revisão](screenshots/22-academia-bancada.png)](screenshots/22-academia-bancada.png) | [![Visita guiada](screenshots/23-visita-guiada.png)](screenshots/23-visita-guiada.png) |
+| **Ajuda** | **Acessibilidade e atalhos** |
+| [![Ajuda](screenshots/24-ajuda.png)](screenshots/24-ajuda.png) | [![Acessibilidade](screenshots/25-acessibilidade.png)](screenshots/25-acessibilidade.png) |
+
+</details>
+
+<details>
+<summary>Temas da interface (2 telas adicionais)</summary>
+
+| Escuro | Clínica |
+| --- | --- |
+| [![Tema escuro](screenshots/26-tema-escuro.png)](screenshots/26-tema-escuro.png) | [![Tema Clínica](screenshots/27-tema-clinica.png)](screenshots/27-tema-clinica.png) |
+
+O tema claro está representado nas demais imagens.
+
+</details>
+
+As capturas antigas foram preservadas no [histórico de imagens](screenshots/historico-v21/).
 
 ## Funcionalidades
 
@@ -250,3 +312,4 @@ Copyright © 2026 JCSM-Techno-Red. Código sob [licença MIT](LICENSE). Dependê
 ---
 
 **Sintomar** — desenvolvimento experimental, organização da informação e transparência sobre seus limites.
+
