@@ -9,12 +9,13 @@ def requirements_hash():return hashlib.sha256((ROOT/'requirements.txt').read_byt
 
 def ready():
     try:return PY.is_file() and MARK.read_text(encoding='ascii').strip()==requirements_hash()
-    except OSError:return False
+    except (OSError, UnicodeError):return False
 
 def main():
     parser=argparse.ArgumentParser();parser.add_argument('--verificar',action='store_true');parser.add_argument('--diagnostico',action='store_true');args=parser.parse_args()
     if args.diagnostico:
-        print('Python:'+str(sys.version_info.major)+'.'+str(sys.version_info.minor));print('Instalação:'+('verificada' if ready() else 'requer instalação/revisão'));return 0 if ready() else 1
+        installed=ready()
+        print('Python:'+str(sys.version_info.major)+'.'+str(sys.version_info.minor));print('Instalação:'+('verificada' if installed else 'requer instalação/revisão'));return 0 if installed else 1
     if args.verificar:return 0 if ready() else 1
     if sys.version_info[:2]!=(3,12):print('É necessário Python 3.12 para esta edição Windows.');return 1
     try:

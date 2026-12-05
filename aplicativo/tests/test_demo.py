@@ -25,14 +25,14 @@ def demo(folder):
         except subprocess.TimeoutExpired:p.kill();p.wait()
 
 with tempfile.TemporaryDirectory(prefix='sintomar-demo-test-') as tmp:
-    folder=Path(tmp);ordinary=folder/'Sintomar-30-Professional-Final';ordinary.mkdir();sentinel=ordinary/'preservar.txt';sentinel.write_text('original fictício')
+    folder=Path(tmp);ordinary=folder/'Sintomar-30-Professional-Patch1';ordinary.mkdir();sentinel=ordinary/'preservar.txt';sentinel.write_text('original fictício')
     for i in range(2):
         with demo(folder) as url:
             assert request(url,'/modo-demo')=={'demo':True};patients=request(url,'/api/pacientes');assert sorted(p['nome'] for p in patients)==['Paciente Fictício Demo A','Paciente Fictício Demo B']
             if i==0:
                 with sync_playwright() as pw:
                     browser=pw.chromium.launch(channel='msedge',headless=True);page=browser.new_page();page.goto(url+'/pacientes');expect(page.get_by_text('DEMONSTRAÇÃO — somente dados fictícios; não use dados reais.')).to_be_visible();expect(page.get_by_text('Paciente Fictício Demo A')).to_be_visible();page.screenshot(path=str(evidence/'demo.png'),full_page=True);browser.close()
-        assert len(list((folder/'Sintomar-30-Demos').glob('demo-*')))==i+1
+        assert len(list((folder/'Sintomar-30.0.1-Demos').glob('demo-*')))==i+1
     assert sentinel.read_text()=='original fictício' and list(ordinary.iterdir())==[sentinel]
     env={**os.environ,'LOCALAPPDATA':str(folder)};bad=subprocess.run([sys.executable,'-B',str(ROOT/'iniciar.py'),'--demo','--dados',str(ordinary)],env=env,capture_output=True,timeout=10);assert bad.returncode!=0 and sentinel.read_text()=='original fictício'
     print('Demo: duas bases novas independentes, exemplos fictícios, aviso visível, origem intacta e --dados recusado: OK')
