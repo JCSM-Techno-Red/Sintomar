@@ -1,0 +1,33 @@
+name: Testes do Sintomar
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Instalar dependências fixadas
+        run: python -m pip install -r aplicativo/requirements-lock.txt
+      - name: Verificar dependências
+        run: python -m pip check
+      - name: Estabilidade da API e banco fictício
+        run: python -B aplicativo/tests/test_stability.py
+      - name: Máscaras e calendário
+        run: node aplicativo/tests/test_masks.mjs
+      - name: Classificação documental
+        run: node aplicativo/tests/test_explanation.mjs

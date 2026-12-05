@@ -1,5 +1,7 @@
 # Sintomar
 
+![Sintomar - demonstração experimental](screenshots/capa.svg)
+
 **Organização de informações clínicas, acompanhamento de registros e aprendizagem interativa.**
 
 `Python 3.12` · `FastAPI` · `JavaScript` · `SQLite` · `Windows` · `MIT`
@@ -297,6 +299,12 @@ Os documentos históricos mantêm suas datas e estados originais; eventuais men�
 
 </details>
 
+## Manutenção do projeto
+
+- [Contribuir](CONTRIBUTING.md) e [relatar vulnerabilidades](SECURITY.md).
+- [Guia de releases](docs/manutencao/RELEASES.md) e [inventário de licenças](docs/manutencao/LICENCAS.md).
+- [Testes automatizados](.github/workflows/testes.yml): estabilidade da API e verificações JavaScript em ambiente Windows. A execução no GitHub depende da publicação deste workflow.
+
 ## Referências e contribuição
 
 - [Protocolos Clínicos e Diretrizes Terapêuticas — Ministério da Saúde](https://www.gov.br/saude/pt-br/assuntos/pcdt)
@@ -312,4 +320,3 @@ Copyright © 2026 JCSM-Techno-Red. Código sob [licença MIT](LICENSE). Dependê
 ---
 
 **Sintomar** — desenvolvimento experimental, organização da informação e transparência sobre seus limites.
-
