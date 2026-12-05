@@ -1,4 +1,4 @@
-# Sintomar V22 — Stability (release local de demonstração)
+# Sintomar V23 — Continuity (release local de demonstração)
 
 **Sistema local de apoio ao registro clínico, acompanhamento de pacientes e consulta de referências em saúde.**
 
@@ -14,9 +14,11 @@ O Sintomar reúne ferramentas para organização de informações clínicas, reg
 | Avaliação clínica | Seleção de sintomas e sinais, mapa corporal, contexto clínico e hipóteses por compatibilidade |
 | Medições | Peso, altura, IMC, temperatura e glicemia com contexto e horário |
 | Histórico | Avaliações anteriores, medições e acesso ao registro de origem |
+| Acompanhamento longitudinal | Linha do tempo paginada, filtro de período, comparação de duas avaliações salvas e sintomas recorrentes declarados |
+| Histórico do contexto | Alergias relatadas, medicamentos informados, antecedentes, exposições/hábitos e anotações por data e avaliação de origem |
 | Biblioteca | Fichas clínicas, protocolos e pesquisa farmacológica |
 | Gestão de turnos | Abertura, encerramento, registro de pendências e relatórios por período |
-| Exportação | PDF de avaliações e relatórios de turno em PDF e CSV |
+| Exportação | PDF de avaliações, ficha de cadastro, acompanhamento longitudinal com período e contexto opcional, e relatórios de turno em PDF e CSV |
 | Interface | Tela inicial, temas claro e escuro |
 
 ## Transparência das hipóteses e acompanhamento
@@ -26,6 +28,9 @@ O Sintomar reúne ferramentas para organização de informações clínicas, reg
 - Persistência desse resumo nas novas avaliações, sem reclassificação retroativa.
 - Histórico de temperatura e glicemia na ficha do paciente, incluindo a medição mais recente e acesso à avaliação de origem.
 - Filtro de contexto para glicemia.
+- V23: comparação documental na ficha do paciente, inclusive medidas ausentes e sintomas negados; contagens por termo registrado nas até 500 avaliações mais recentes do período, sem interpretação clínica.
+- RC2: histórico filtrável de declarações já salvas no contexto clínico, sem reescrever avaliações nem inferir um estado clínico atual. A janela é de até 500 avaliações recentes do período escolhido.
+- RC3: ficha organizada em cinco abas, incluindo exportação longitudinal de até 50 avaliações por período. O PDF exclui dados cadastrais de contato e CPF, e o contexto é opcional. A confirmação de exportação não constitui autenticação profissional.
 
 Sinônimos não pontuam em duplicidade.
 
@@ -51,13 +56,13 @@ Após a instalação das dependências, a internet é necessária para a consult
 
 ## Armazenamento e backups
 
-O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V22 é `%LOCALAPPDATA%\Sintomar-22-Stability`, separado da V21 e de instalações existentes. Não aponte a V22 para dados reais da V21 durante testes.
+O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. Para preservar as candidatas anteriores mesmo se estiverem abertas, o caminho padrão da V23 final é `%LOCALAPPDATA%\Sintomar-23-Continuity-Final`, separado das RC1, RC2, RC3, V22 e V21. Não aponte a V23 para dados reais durante testes.
 
 Uma instalação sem dados existentes cria uma base vazia.
 
 Antes de realizar manutenção, feche o aplicativo e faça uma cópia da pasta de dados completa, incluindo `sintomar.db` e `chave.key`. Não publique esses arquivos.
 
-Para experimentar uma cópia da V21, feche ambas as versões, copie a pasta de dados da V21 inteira para uma nova pasta e utilize `--dados` apontando somente para essa cópia. A RC3 verifica amostras dos campos cifrados ao iniciar: se a chave estiver ausente, inválida ou divergente, a abertura será interrompida. Não gere uma nova chave para uma base existente; restaure o arquivo de chave original junto do banco.
+Para experimentar uma cópia fictícia da RC3 ou de uma versão anterior, feche a instalação de origem antes de copiar, copie a pasta de dados inteira e utilize `--dados` apontando somente para essa cópia. A V23 mantém a verificação de amostras dos campos cifrados ao iniciar: se a chave estiver ausente, inválida ou divergente, a abertura será interrompida. Não gere uma nova chave para uma base existente; restaure o arquivo de chave original junto do banco.
 
 Para abrir uma cópia isolada dos dados, execute no Prompt de Comando, dentro de `aplicativo`:
 
@@ -99,7 +104,7 @@ Esta distribuição contém o frontend compilado e alguns recursos de origem, n�
 
 O servidor é vinculado ao endereço de loopback (`127.0.0.1`). A edição local abre sem login. Campos sensíveis selecionados são cifrados com Fernet; isso não equivale à criptografia integral do banco SQLite. O nome do paciente, por exemplo, não é cifrado pelo mecanismo de campos.
 
-A RC3 evita o log de acesso HTTP do inicializador e solicita que o navegador não armazene respostas da API em cache. Essas medidas são complementares à auditoria de operações e não substituem controle de acesso, permissões de arquivos, criptografia de disco ou avaliação de segurança.
+A V23 mantém a proteção da V22: evita o log de acesso HTTP do inicializador e solicita que o navegador não armazene respostas da API em cache. Essas medidas são complementares à auditoria de operações e não substituem controle de acesso, permissões de arquivos, criptografia de disco ou avaliação de segurança.
 
 A chave é armazenada localmente em arquivo separado. Proteja o acesso à pasta de dados, aos backups e aos PDFs exportados. Não exponha esta edição à rede nem utilize dados reais em demonstrações. Não há alegação de conformidade certificada com a LGPD.
 

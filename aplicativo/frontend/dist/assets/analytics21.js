@@ -1,7 +1,12 @@
 import {inicial} from "./rotulos201.js";
+import {createContinuity} from "./continuity23.js";
+import {createContextHistory} from "./context-history23.js";
+import {createPatientTabs} from "./patient-tabs23.js";
 
 export function createAnalytics(React,api){
   const h=React.createElement;
+  const Continuity=createContinuity(React,api);
+  const ContextHistory=createContextHistory(React,api);
   const labels={pontuaram:"Pontuaram nas hipóteses exibidas",em_fichas:"Presentes no catálogo, sem pontos nos resultados exibidos",sem_vinculo:"Apenas registrados · sem vínculo de pontuação"};
   function Use({data}){
     if(!data)return null;
@@ -43,5 +48,6 @@ export function createAnalytics(React,api){
       listed.length>limit&&h("button",{className:"btn btn-secondary",onClick:()=>setLimit(limit+20)},"Ver mais medições"),
       h("small",null,"A temperatura usa o horário da avaliação. A glicemia usa o horário informado na medição.")));
   }
-  return {Use,Measurements};
+  const PatientTabs=createPatientTabs(React,{Continuity,ContextHistory,Measurements});
+  return {Use,Measurements:PatientTabs};
 }
