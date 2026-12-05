@@ -1,4 +1,4 @@
-# Sintomar V30.0.6 — Professional Tutorial (demonstração local)
+# Sintomar V30.0.7 — Professional Tutorial (demonstração local)
 
 **Sistema local de apoio ao registro clínico, acompanhamento de pacientes e consulta de referências em saúde.**
 
@@ -55,6 +55,7 @@ O Sintomar reúne ferramentas para organização de informações clínicas, reg
 - V30.0.1: diagnóstico de instalação robusto diante de marcador de requisitos ilegível, sem alteração dos registros ou da lógica clínica.
 - V30.0.5: Academia Sintomar, 14 módulos, 42 exercícios com feedback e dicas, 14 bancadas (11 tipos), progresso local e visita guiada destacando controles reais. Disponível no modo normal e demonstração; os exercícios são isolados do banco.
 - V30.0.6: seleção de modelo corporal Masculino/Feminino por botões segmentados no mesmo padrão Frente/Costas, com estado pressionado acessível e comportamento existente preservado.
+- V30.0.7: grupo Gestão e acompanhamento no menu, ícones próprios e visual padronizado para Central de revisão, Gestão local e Atividade de registros. Nenhuma funcionalidade removida ou alterada.
 
 Sinônimos não pontuam em duplicidade.
 
@@ -80,7 +81,7 @@ Após a instalação das dependências, a internet é necessária para a consult
 
 ## Armazenamento e backups
 
-O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V30.0.6 é `%LOCALAPPDATA%\Sintomar-30.0.6-Professional-Tutorial`, separado das versões anteriores mesmo se estiverem abertas. Demos em `%LOCALAPPDATA%\Sintomar-30.0.6-Demos`. Não aponte a V30 para dados reais durante testes.
+O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V30.0.7 é `%LOCALAPPDATA%\Sintomar-30.0.7-Professional-Tutorial`, separado das versões anteriores mesmo se estiverem abertas. Demos em `%LOCALAPPDATA%\Sintomar-30.0.7-Demos`. Não aponte a V30 para dados reais durante testes.
 
 Uma instalação sem dados existentes cria uma base vazia.
 

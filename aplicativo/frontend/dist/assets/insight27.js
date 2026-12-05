@@ -1,5 +1,7 @@
+import {createAdminUI} from './admin307.js';
 export function createInsight(React,api){
   const h=React.createElement,S=React.useState,E=React.useEffect;
+  const {PageHeader,Metrics}=createAdminUI(React);
   const day=x=>x.split('-').reverse().join('/');
   function Export({days}){
     const [confirmed,setConfirmed]=S(false);
@@ -21,10 +23,10 @@ export function createInsight(React,api){
     const [days,setDays]=S('30'),[data,setData]=S(null),[error,setError]=S(''),[revision,refresh]=S(0);
     E(()=>{const c=new AbortController();setData(null);setError('');api.get('/insight/atividade?dias='+days,{signal:c.signal}).then(r=>{if(!c.signal.aborted)setData(r.data)}).catch(()=>{if(!c.signal.aborted)setError('Não foi possível consultar a atividade.')});return()=>c.abort()},[days,revision]);
     const ready=data&&data.dias===Number(days);
-    return h('section',{className:'dash s25 i27'},h('h1',null,'Atividade de registros'),h('p',null,'Contagens administrativas de avaliações salvas e marcações manuais criadas. Não são indicadores clínicos, epidemiológicos ou de urgência.'),
+    return h('section',{className:'dash s25 i27 a307-page a307-activity'},h(PageHeader,{kind:'insight',title:'Atividade de registros',description:'Acompanhe o volume de avaliações salvas e marcações manuais.'}),h('p',{className:'a307-admin-note'},'Contagens administrativas, não indicadores clínicos, epidemiológicos ou de urgência.'),
       h('div',{className:'card s25-filter'},h('label',null,'Período',h('select',{'aria-label':'Período',value:days,onChange:e=>{setData(null);setDays(e.target.value)}},['7','30','90'].map(n=>h('option',{key:n,value:n},n+' dias corridos')))),h('button',{className:'btn btn-secondary',onClick:()=>{setData(null);refresh(x=>x+1)}},'Atualizar')),
       error?h('p',{role:'alert'},error):!ready?h('p',{role:'status'},'Carregando…'):h(React.Fragment,null,
-        h('section',{className:'card s25-item'},h('h2',null,'Resumo'),h('p',null,'Período UTC: '+day(data.dias_atividade[0].data)+' a '+day(data.dias_atividade.at(-1).data)+' (hoje parcial).'),h('dl',null,h('dt',null,'Avaliações registradas'),h('dd',null,String(data.total_avaliacoes)),h('dt',null,'Marcações criadas'),h('dd',null,String(data.total_marcacoes_criadas)))),
+        h('section',{className:'card s25-item'},h('h2',null,'Resumo do período'),h('p',null,'Período UTC: '+day(data.dias_atividade[0].data)+' a '+day(data.dias_atividade.at(-1).data)+' (hoje parcial).'),h(Metrics,{items:[['Avaliações registradas',data.total_avaliacoes],['Marcações criadas',data.total_marcacoes_criadas]]})),
         h(Chart,{data,key:days+':'+revision}),h(Export,{days,key:days+':'+revision})),
       h('a',{href:'/turno'},'Consultar relatório de turno existente'));
   }

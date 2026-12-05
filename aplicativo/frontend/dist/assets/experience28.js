@@ -23,8 +23,8 @@
   const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   function filter(){const matches=areas.filter(([name])=>norm(name).includes(norm(search.value.trim())));list.replaceChildren(...matches.map(([name,url])=>{const li=document.createElement('li'),link=document.createElement('a');link.href=url;link.textContent=name;li.append(link);return li}));count.textContent=`${matches.length} área(s) encontrada(s).`}
   search.addEventListener('input',filter);filter();
-  const tourButton=document.createElement('button');tourButton.type='button';tourButton.textContent='Visita guiada desta tela';dialog.querySelector('h3').before(tourButton);tourButton.addEventListener('click',()=>{dialog.close();import('./tour305.js?v=30.0.6').then(m=>m.startTour())});
-  if(new URLSearchParams(location.search).get('tutorial')==='1')import('./tour305.js?v=30.0.6').then(m=>m.startTour());
+  const tourButton=document.createElement('button');tourButton.type='button';tourButton.textContent='Visita guiada desta tela';dialog.querySelector('h3').before(tourButton);tourButton.addEventListener('click',()=>{dialog.close();import('./tour305.js?v=30.0.7').then(m=>m.startTour())});
+  if(new URLSearchParams(location.search).get('tutorial')==='1')import('./tour305.js?v=30.0.7').then(m=>m.startTour());
   function open(){if(dialog.open)return;dialog.showModal();search.focus()}
   button.addEventListener('click',open);dialog.addEventListener('close',()=>button.focus());
   document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='h'&&!document.querySelector('dialog[open]')){e.preventDefault();open()}});

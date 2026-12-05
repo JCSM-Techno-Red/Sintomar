@@ -1,0 +1,5 @@
+# V30.0.7 — aparência das áreas administrativas
+
+02/12/2026. Cópia independente da V30.0.6. Central de revisão, Gestão local e Atividade de registros mantidas porque possuem finalidades distintas; agrupadas sob Gestão e acompanhamento, com ícones de prancheta, engrenagem e gráfico de linha, respectivamente. Cabeçalhos com símbolos próprios, cartões, filtros, badges de estado documental e métricas agrupadas. Temas existentes e layout responsivo preservados. Nenhuma modificação dos serviços, dados ou regras clínicas; schema mantido.
+
+Testes aprovados: 27 combinações de três telas, três larguras e três temas, ícones distintos e navegação ativa; Central de revisão, Gestão local, auditoria administrativa, atividade de registros e exportações PDF/CSV; 63 combinações da matriz de experiência; mapa corporal e tutorial de 42 exercícios; teste de cópia V30.0.6→V30.0.7 com 100 cadastros fictícios, migração legada e preservação da origem/chave. Sem overflow ou exceções JS nas matrizes. Capturas com dados fictícios. Nenhuma publicação.
