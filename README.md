@@ -1,4 +1,4 @@
-# Sintomar V27 — Insight Final (release local de demonstração)
+# Sintomar V28 — Experience Final (release local de demonstração)
 
 **Sistema local de apoio ao registro clínico, acompanhamento de pacientes e consulta de referências em saúde.**
 
@@ -43,6 +43,9 @@ O Sintomar reúne ferramentas para organização de informações clínicas, reg
 - V27 RC1: painel de atividade administrativa com contagens por dia UTC de avaliações salvas e marcações criadas, recortes de 7/30/90 dias, barras e números. Sem novos cálculos clínicos.
 - V27 RC2: exportação PDF e CSV com confirmação, apenas totais do período; contagens de 1–4 apresentadas como intervalo, sem dados individuais. Não constitui garantia de anonimização.
 - V27 RC3: gráfico paginado de 15 dias, escala comum, intervalo UTC explícito, valores textuais e navegação por teclado. Recarregar ou trocar período reinicia a confirmação de exportação.
+- V28 RC1: painel Acessibilidade com tamanho da interface, contraste reforçado, busca estática pelas áreas e tutorial rápido. Ctrl+Alt+H abre e Esc fecha; preferências locais sem dados de pacientes.
+- V28 RC2: `Abrir-Demonstracao.cmd` ou `iniciar.py --demo` cria pasta nova com dois cadastros exclusivamente fictícios e aviso visível; nunca usa `--dados`. As pastas de demonstração são mantidas para consulta posterior, sem exclusão automática.
+- V28 RC3: link de salto ao conteúdo principal por teclado e matriz de 63 combinações de largura/tema/rotas com ampliação e contraste reforçados.
 
 Sinônimos não pontuam em duplicidade.
 
@@ -68,7 +71,7 @@ Após a instalação das dependências, a internet é necessária para a consult
 
 ## Armazenamento e backups
 
-O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V27 final é `%LOCALAPPDATA%\Sintomar-27-Insight-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V27 para dados reais durante testes.
+O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V28 final é `%LOCALAPPDATA%\Sintomar-28-Experience-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V28 para dados reais durante testes.
 
 Uma instalação sem dados existentes cria uma base vazia.
 

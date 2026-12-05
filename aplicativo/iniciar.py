@@ -6,6 +6,7 @@ import socket
 import sys
 import threading
 import time
+import tempfile
 import webbrowser
 from urllib.request import urlopen
 
@@ -73,8 +74,17 @@ def abrir_quando_pronto(url):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sem-navegador", action="store_true")
-    parser.add_argument("--dados", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-27-Insight-Final")
+    parser.add_argument("--dados", type=Path)
+    parser.add_argument("--demo", action="store_true", help="Cria nova base exclusivamente fictícia, sem usar a instalação padrão.")
     args = parser.parse_args()
+    if args.demo and args.dados is not None:
+        parser.error("--demo não aceita --dados: a demonstração usa uma nova pasta isolada.")
+    if args.demo:
+        demos=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-28-Demos"
+        demos.mkdir(parents=True,exist_ok=True)
+        args.dados=Path(tempfile.mkdtemp(prefix="demo-",dir=demos))
+    elif args.dados is None:
+        args.dados=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-28-Experience-Final"
     with socket.socket() as sock:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
         try:
@@ -113,7 +123,16 @@ def main():
                     with closing(sqlite3.connect(destino)) as copia:
                         origem.backup(copia)
         command.upgrade(cfg, "head")
+        if args.demo:
+            from fastapi.testclient import TestClient
+            with TestClient(api) as cliente:
+                for nome in ("Paciente Fictício Demo A", "Paciente Fictício Demo B"):
+                    criado=cliente.post("/pacientes",json={"nome":nome,"observacoes":"Exemplo fictício, exclusivamente para demonstração."})
+                    criado.raise_for_status()
         site = FastAPI(lifespan=_ciclo_de_vida, docs_url=None, redoc_url=None, openapi_url=None)
+        @site.get("/modo-demo")
+        def modo_demo():
+            return {"demo":args.demo}
         @site.middleware("http")
         async def privacidade_respostas(request, call_next):
             resposta = await call_next(request)
