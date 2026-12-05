@@ -77,19 +77,18 @@ def criptografar(valor: str) -> str:
 
 def descriptografar(valor: str) -> str:
     """Descriptografa um token Fernet. Se o valor não for um token válido
-    (dado legado em texto puro, gravado antes desta feature, ou chave
-    incorreta), retorna o valor original sem quebrar a aplicação —
-    priorizamos disponibilidade sobre uma falha dura aqui, já que a
-    trilha de auditoria (feature 5) e os logs continuam funcionando
-    normalmente; o dado legado deve ser corrigido via o backfill da
-    migration desta feature."""
+    (dado legado em texto puro), mantém a compatibilidade com o legado.
+    Tokens com formato Fernet que não possam ser lidos interrompem a
+    leitura, sem apresentar conteúdo cifrado como texto clínico."""
     try:
         return _fernet.decrypt(valor.encode("utf-8")).decode("utf-8")
     except (InvalidToken, ValueError, UnicodeDecodeError):
+        if valor.startswith("gAAAA"):
+            # Não apresente um token cifrado como dado clínico legível.
+            raise RuntimeError("Não foi possível ler um campo cifrado. Verifique a chave e a integridade do banco.") from None
         logger.warning(
             "Não foi possível descriptografar um campo sensível — "
-            "retornando valor bruto (dado legado anterior à criptografia, "
-            "ou ENCRYPTION_KEY divergente da usada para gravar)."
+            "mantendo o valor legado em texto puro."
         )
         return valor
 

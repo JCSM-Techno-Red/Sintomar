@@ -13,3 +13,5 @@ html[data-theme=dark] .landing .hero{--banner-text:#e8f5f5;--banner-accent:#91ee
 html[data-theme=light] .landing .top{background:#fff;color:#123a40;border-bottom:1px solid #bdd7d2}
 html[data-theme=light] .landing .top :is(.logo,nav a:not(.cta),#theme-toggle){color:#174c50}
 html[data-theme=light] .landing .top #theme-toggle{background:#eef8f5;border-color:#507b79}
+/* V22: keep the header action legible in every theme. */
+.landing .top nav a.cta{background:#08635e;color:#fff}

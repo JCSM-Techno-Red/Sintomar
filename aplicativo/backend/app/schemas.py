@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Schemas Pydantic — validação e serialização da API."""
 from datetime import date, datetime
+import re
 from typing import Optional, List, Literal
 
 from pydantic import BaseModel, EmailStr, Field, ConfigDict, field_validator
@@ -54,6 +55,36 @@ class PacienteBase(BaseModel):
 
 
 class EntradaPaciente(PacienteBase):
+    @field_validator("nome", mode="before")
+    @classmethod
+    def validar_nome(cls, value):
+        if not isinstance(value, str) or len(value.strip()) < 2:
+            raise ValueError("Informe o nome do paciente.")
+        return value.strip()
+
+    @field_validator("telefone", "celular", "contato_emergencia_telefone")
+    @classmethod
+    def validar_telefone(cls, value):
+        if not value or not value.strip():
+            return None
+        if not re.fullmatch(r"[0-9() .-]+", value.strip()):
+            raise ValueError("Informe telefone com DDD e 10 ou 11 dígitos.")
+        digits = re.sub(r"[^0-9]", "", value)
+        if len(digits) not in (10, 11) or digits[0] == "0":
+            raise ValueError("Informe telefone com DDD e 10 ou 11 dígitos.")
+        return f"({digits[:2]}) {digits[2:-4]}-{digits[-4:]}"
+
+    @field_validator("cep")
+    @classmethod
+    def validar_cep(cls, value):
+        if not value or not value.strip():
+            return None
+        value = value.strip()
+        if not re.fullmatch(r"[0-9]{5}-?[0-9]{3}", value):
+            raise ValueError("Informe um CEP com 8 dígitos.")
+        digits = value.replace("-", "")
+        return f"{digits[:5]}-{digits[5:]}"
+
     @field_validator("data_nascimento")
     @classmethod
     def validar_nascimento(cls, value):

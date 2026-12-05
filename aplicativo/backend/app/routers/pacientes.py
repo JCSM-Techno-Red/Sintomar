@@ -88,7 +88,7 @@ def listar_pacientes(
 
     registrar_auditoria(
         db, usuario=usuario_atual, request=request, acao=AcaoAuditoria.LISTAR, sucesso=True,
-        detalhe=f"{len(pacientes)} paciente(s) retornado(s)." + (f" busca='{busca}'" if busca else ""),
+        detalhe=f"{len(pacientes)} paciente(s) retornado(s)." + (" Busca aplicada." if busca else ""),
     )
     return [_serializar(p) for p in pacientes]
 

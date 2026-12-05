@@ -1,4 +1,5 @@
 from pathlib import Path
+from contextlib import closing
 import argparse
 import os
 import socket
@@ -15,7 +16,8 @@ PORT = 5188
 
 
 def configurar_dados(pasta):
-    from cryptography.fernet import Fernet
+    from cryptography.fernet import Fernet, MultiFernet, InvalidToken
+    import sqlite3
     pasta.mkdir(parents=True, exist_ok=True)
     chave = pasta / "chave.key"
     banco = pasta / "sintomar.db"
@@ -24,7 +26,34 @@ def configurar_dados(pasta):
             raise RuntimeError("Restaure a chave.key correspondente ao banco antes de abrir.")
         with chave.open("xb") as arquivo:
             arquivo.write(Fernet.generate_key())
-    os.environ["ENCRYPTION_KEY"] = chave.read_text(encoding="ascii").strip()
+    try:
+        valor_chave = chave.read_text(encoding="ascii").strip()
+        cifra = MultiFernet([Fernet(k.strip().encode("ascii")) for k in valor_chave.split(",") if k.strip()])
+    except (TypeError, ValueError, UnicodeError) as erro:
+        raise RuntimeError("A chave.key não é válida. Restaure a chave correspondente ao banco.") from erro
+    if banco.exists():
+        # A base V21 usa Fernet nestas colunas. Uma amostra por coluna evita abrir
+        # a instalação com uma chave de outra base, sem alterar dados legados.
+        campos = {
+            "pacientes": ("cpf", "rg", "data_nascimento", "telefone", "celular", "email", "cep",
+                           "endereco", "numero", "bairro", "cidade", "estado", "contato_emergencia_nome",
+                           "contato_emergencia_telefone", "contato_emergencia_parentesco", "observacoes"),
+            "diagnosticos": ("antropometria", "registro_clinico"),
+            "turnos": ("pendencias",),
+        }
+        with closing(sqlite3.connect(banco)) as conn:
+            for tabela, colunas in campos.items():
+                presentes = {r[1] for r in conn.execute(f'PRAGMA table_info("{tabela}")')}
+                for coluna in colunas:
+                    if coluna not in presentes:
+                        continue
+                    amostra = conn.execute(f'SELECT "{coluna}" FROM "{tabela}" WHERE "{coluna}" GLOB ? LIMIT 1', ('gAAAA*',)).fetchone()
+                    if amostra:
+                        try:
+                            cifra.decrypt(amostra[0].encode("utf-8"))
+                        except InvalidToken as erro:
+                            raise RuntimeError("A chave.key não corresponde ao banco ou há um registro cifrado danificado. A abertura foi interrompida; restaure uma cópia válida.") from erro
+    os.environ["ENCRYPTION_KEY"] = valor_chave
     os.environ["DATABASE_URL"] = "sqlite:///" + banco.as_posix()
     os.environ["BACKUP_DIR"] = str(pasta / "backups")
 
@@ -43,7 +72,7 @@ def abrir_quando_pronto(url):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sem-navegador", action="store_true")
-    parser.add_argument("--dados", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-GitHub")
+    parser.add_argument("--dados", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-22-Stability")
     args = parser.parse_args()
     with socket.socket() as sock:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
@@ -74,16 +103,22 @@ def main():
         dados = args.dados.resolve()
         banco = dados / "sintomar.db"
         if banco.is_file():
-            with sqlite3.connect(banco) as origem:
+            with closing(sqlite3.connect(banco)) as origem:
                 revisao = origem.execute("SELECT version_num FROM alembic_version").fetchone()
                 if revisao != (ScriptDirectory.from_config(cfg).get_current_head(),):
                     backups = dados / "backups"
                     backups.mkdir(exist_ok=True)
                     destino = backups / datetime.now().strftime("antes-atualizacao-%Y%m%d-%H%M%S-%f.db")
-                    with sqlite3.connect(destino) as copia:
+                    with closing(sqlite3.connect(destino)) as copia:
                         origem.backup(copia)
         command.upgrade(cfg, "head")
         site = FastAPI(lifespan=_ciclo_de_vida, docs_url=None, redoc_url=None, openapi_url=None)
+        @site.middleware("http")
+        async def privacidade_respostas(request, call_next):
+            resposta = await call_next(request)
+            if request.url.path.startswith("/api/"):
+                resposta.headers["Cache-Control"] = "no-store"
+            return resposta
         instancia = os.getenv("SINTOMAR_INSTANCIA")
         if instancia:
             @site.get("/instancia-local", response_class=PlainTextResponse)
@@ -106,7 +141,7 @@ def main():
         print(f"Sintomar: {url}  |  Ctrl+C para encerrar.", flush=True)
         if not args.sem_navegador:
             threading.Thread(target=abrir_quando_pronto, args=(url,), daemon=True).start()
-        servidor = uvicorn.Server(uvicorn.Config(site, host=HOST, port=porta, loop="asyncio", http="h11"))
+        servidor = uvicorn.Server(uvicorn.Config(site, host=HOST, port=porta, loop="asyncio", http="h11", access_log=False))
         if instancia:
             def aguardar_painel():
                 sys.stdin.read()

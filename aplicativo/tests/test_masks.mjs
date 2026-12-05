@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {mask, validBirth, displayBirth} from '../frontend/dist/assets/gestao20.js';
+assert.equal(mask('data_nascimento','29022000'),'29/02/2000');
+assert.equal(mask('telefone','11987654321'),'(11) 98765-4321');
+assert.equal(mask('celular','1134567890'),'(11) 3456-7890');
+assert.equal(mask('contato_emergencia_telefone','(11) 91234-5678'),'(11) 91234-5678');
+assert.equal(mask('cep','12345678'),'12345-678');
+assert.equal(mask('cep','12345-67'),'12345-67');
+assert.equal(validBirth('29/02/2000'),true);
+assert.equal(validBirth('29/02/2001'),false);
+assert.equal(validBirth('31/02/2000'),false);
+assert.equal(validBirth('01/01/2999'),false);
+assert.equal(displayBirth('2000-02-29'),'29/02/2000');
+console.log('11 verificações de máscara e calendário: OK');
