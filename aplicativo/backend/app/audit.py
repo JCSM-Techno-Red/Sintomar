@@ -28,6 +28,8 @@ class AcaoAuditoria:
     VISUALIZAR_DIAGNOSTICO = "visualizar_diagnostico"
     BAIXAR_MAPA_CORPORAL = "baixar_mapa_corporal"
     EXPORTAR_PDF_DIAGNOSTICO = "exportar_pdf_diagnostico"
+    CRIAR_REVISAO = "criar_revisao_documental"
+    ATUALIZAR_REVISAO = "atualizar_revisao_documental"
 
 
 def registrar_auditoria(

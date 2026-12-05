@@ -40,6 +40,7 @@ def configurar_dados(pasta):
                            "contato_emergencia_telefone", "contato_emergencia_parentesco", "observacoes"),
             "diagnosticos": ("antropometria", "registro_clinico"),
             "turnos": ("pendencias",),
+            "pendencias_revisao": ("observacao",),
         }
         with closing(sqlite3.connect(banco)) as conn:
             for tabela, colunas in campos.items():
@@ -72,7 +73,7 @@ def abrir_quando_pronto(url):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sem-navegador", action="store_true")
-    parser.add_argument("--dados", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-24-Intelligence-Final")
+    parser.add_argument("--dados", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-25-Sentinel-Final")
     args = parser.parse_args()
     with socket.socket() as sock:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)

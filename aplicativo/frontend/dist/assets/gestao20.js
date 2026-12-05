@@ -78,7 +78,7 @@ export function createShift(React,api,download){
       catch{setMsg("Falha ao baixar o relatório.")}
     }
     const btn=(label,fn)=>h("button",{type:"button",className:"btn btn-secondary",disabled:busy,onClick:fn},label);
-    return h("section",{className:"card p141-turno"},h("h2",null,"Gestão de turnos"),open?h(React.Fragment,null,h("p",null,"Aberto em "+when(open.inicio)),h("label",{className:"pf-field"},"Pendências do turno",h("textarea",{maxLength:3000,value:note,onChange:e=>setNote(e.target.value)})),h("div",{className:"p141-actions"},btn("Salvar pendências",()=>action("salvar")),btn("Encerrar turno",()=>action("encerrar")))):btn("Abrir turno",()=>action("abrir")),h("p",{role:"status"},msg),
-    rows.filter(r=>r.fim).map(r=>h("details",{key:r.id},h("summary",null,when(r.inicio)+" – "+when(r.fim)),h("p",null,r.pendencias||"Sem pendências registradas."),h("div",{className:"p141-actions"},btn("PDF do turno",()=>report(r,"pdf")),btn("CSV do turno",()=>report(r,"csv"))))));
+    return h("section",{className:"card p141-turno"},h("h2",null,"Gestão de turnos"),open?h(React.Fragment,null,h("p",null,"Aberto em "+when(open.inicio)),h("a",{href:"/sentinel?turno_id="+open.id},"Marcações com evento neste turno"),h("label",{className:"pf-field"},"Pendências do turno",h("textarea",{maxLength:3000,value:note,onChange:e=>setNote(e.target.value)})),h("div",{className:"p141-actions"},btn("Salvar pendências",()=>action("salvar")),btn("Encerrar turno",()=>action("encerrar")))):btn("Abrir turno",()=>action("abrir")),h("p",{role:"status"},msg),
+    rows.filter(r=>r.fim).map(r=>h("details",{key:r.id},h("summary",null,when(r.inicio)+" – "+when(r.fim)),h("p",null,r.pendencias||"Sem pendências registradas."),h("a",{href:"/sentinel?turno_id="+r.id},"Marcações com evento neste turno"),h("div",{className:"p141-actions"},btn("PDF do turno",()=>report(r,"pdf")),btn("CSV do turno",()=>report(r,"csv"))))));
   }
 }

@@ -1,4 +1,4 @@
-# Sintomar V24 — Intelligence (release local de demonstração)
+# Sintomar V25 — Sentinel Final (release local de demonstração)
 
 **Sistema local de apoio ao registro clínico, acompanhamento de pacientes e consulta de referências em saúde.**
 
@@ -34,6 +34,9 @@ O Sintomar reúne ferramentas para organização de informações clínicas, reg
 - V24 RC1: rastreabilidade técnica junto às novas avaliações com sintomas registrados, incluindo versão gravada do motor, identificação SHA-256 dos arquivos locais, contagens de termos e grupos equivalentes. Registros antigos não recebem metadados retroativamente. As impressões digitais não comprovam fonte científica individual nem validade clínica.
 - V24 RC2: inventário agregado de metadados do acervo e resumo do preenchimento de campos opcionais nos novos registros com sintomas. As referências da biblioteca não são atribuídas às regras do motor sem evidência de vínculo; presença de um campo não comprova validade científica ou completude clínica.
 - V24 RC3: apresentação explícita da origem da classificação documental (equivalências gravadas ou legado), proteção de índices da comparação e roteiro de revisão humana em `REVISAO-DOCUMENTAL-V24.md`, sem alteração de pontuação.
+- V25 RC1: central de revisão documental manual, vinculada às avaliações existentes. Permite marcar por categoria e acompanhar estados pendente, revisada e resolvida, sem alertas clínicos automáticos ou mudança na avaliação original.
+- V25 RC2: histórico de eventos gravados junto das mudanças, vínculo com o turno aberto quando houver, filtros por turno e acesso pela gestão de turnos. Marcações RC1 mantêm seu estado; a migração não inventa eventos passados.
+- V25 RC3: histórico paginado com 20 eventos por página, sem ocultar registros anteriores; indicação de que o filtro por turno mostra o estado atual da marcação.
 
 Sinônimos não pontuam em duplicidade.
 
@@ -59,7 +62,7 @@ Após a instalação das dependências, a internet é necessária para a consult
 
 ## Armazenamento e backups
 
-O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V24 final é `%LOCALAPPDATA%\Sintomar-24-Intelligence-Final`, separado da RC1, RC2, RC3 e versões anteriores mesmo se estiverem abertas. Não aponte a V24 para dados reais durante testes.
+O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V25 final é `%LOCALAPPDATA%\Sintomar-25-Sentinel-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V25 para dados reais durante testes.
 
 Uma instalação sem dados existentes cria uma base vazia.
 

@@ -4,7 +4,7 @@ import uuid
 from datetime import datetime, timezone
 
 from sqlalchemy import (
-    Column, String, Boolean, Date, DateTime, ForeignKey, Float, Text, Integer
+    Column, String, Boolean, Date, DateTime, ForeignKey, Float, Text, Integer, UniqueConstraint
 )
 from sqlalchemy.orm import relationship
 
@@ -108,6 +108,7 @@ class Diagnostico(Base):
     registro_clinico = Column(EncryptedString, nullable=True)
 
     data_hora = Column(DateTime, default=agora)
+    pendencias_revisao = relationship("PendenciaRevisao", cascade="all, delete-orphan")
 
     usuario = relationship("Usuario", back_populates="diagnosticos")
     paciente = relationship("Paciente", back_populates="diagnosticos")
@@ -194,3 +195,31 @@ class Turno(Base):
     inicio = Column(DateTime, default=agora, nullable=False)
     fim = Column(DateTime)
     pendencias = Column(EncryptedString)
+
+
+class PendenciaRevisao(Base):
+    """Manual documentary review marker; never a diagnosis/urgency rule."""
+    __tablename__ = "pendencias_revisao"
+    __table_args__ = (UniqueConstraint("usuario_id","avaliacao_id","categoria",name="uq_revisao_avaliacao_categoria"),)
+    id = Column(String, primary_key=True, default=gerar_id)
+    usuario_id = Column(String, ForeignKey("usuarios.id"), nullable=False, index=True)
+    avaliacao_id = Column(String, ForeignKey("diagnosticos.id",ondelete="CASCADE"), nullable=False, index=True)
+    categoria = Column(String, nullable=False)
+    estado = Column(String, nullable=False, default="pendente", index=True)
+    observacao = Column(EncryptedString, nullable=True)
+    criado_em = Column(DateTime, nullable=False, default=agora)
+    atualizado_em = Column(DateTime, nullable=False, default=agora)
+    revisado_em = Column(DateTime, nullable=True)
+    resolvido_em = Column(DateTime, nullable=True)
+    eventos = relationship("EventoRevisao",cascade="all, delete-orphan")
+
+
+class EventoRevisao(Base):
+    __tablename__ = "eventos_revisao"
+    id = Column(Integer,primary_key=True,autoincrement=True)
+    pendencia_id = Column(String,ForeignKey("pendencias_revisao.id",ondelete="CASCADE"),nullable=False,index=True)
+    turno_id = Column(Integer,ForeignKey("turnos.id"),nullable=True,index=True)
+    acao = Column(String,nullable=False)
+    anterior = Column(String,nullable=True)
+    estado = Column(String,nullable=False)
+    registrado_em = Column(DateTime,nullable=False,default=agora)

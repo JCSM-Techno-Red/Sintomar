@@ -3,6 +3,7 @@ import {createContinuity} from "./continuity23.js";
 import {createContextHistory} from "./context-history23.js";
 import {createPatientTabs} from "./patient-tabs23.js";
 import {createDocumentation} from "./documentation24.js";
+import {createSentinel} from "./sentinel25.js";
 
 export function createAnalytics(React,api){
   const h=React.createElement;
@@ -60,5 +61,6 @@ export function createAnalytics(React,api){
       h("small",null,"A temperatura usa o horário da avaliação. A glicemia usa o horário informado na medição.")));
   }
   const PatientTabs=createPatientTabs(React,{Continuity,ContextHistory,Measurements});
-  return {Use,Measurements:PatientTabs,LibraryDocumentation};
+  const {Central,Mark}=createSentinel(React,api);
+  return {Use,Measurements:PatientTabs,LibraryDocumentation,SentinelCentral:Central,SentinelMark:Mark};
 }
