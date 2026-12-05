@@ -1,4 +1,4 @@
-# Sintomar V23 — Continuity (release local de demonstração)
+# Sintomar V24 — Intelligence (release local de demonstração)
 
 **Sistema local de apoio ao registro clínico, acompanhamento de pacientes e consulta de referências em saúde.**
 
@@ -31,6 +31,9 @@ O Sintomar reúne ferramentas para organização de informações clínicas, reg
 - V23: comparação documental na ficha do paciente, inclusive medidas ausentes e sintomas negados; contagens por termo registrado nas até 500 avaliações mais recentes do período, sem interpretação clínica.
 - RC2: histórico filtrável de declarações já salvas no contexto clínico, sem reescrever avaliações nem inferir um estado clínico atual. A janela é de até 500 avaliações recentes do período escolhido.
 - RC3: ficha organizada em cinco abas, incluindo exportação longitudinal de até 50 avaliações por período. O PDF exclui dados cadastrais de contato e CPF, e o contexto é opcional. A confirmação de exportação não constitui autenticação profissional.
+- V24 RC1: rastreabilidade técnica junto às novas avaliações com sintomas registrados, incluindo versão gravada do motor, identificação SHA-256 dos arquivos locais, contagens de termos e grupos equivalentes. Registros antigos não recebem metadados retroativamente. As impressões digitais não comprovam fonte científica individual nem validade clínica.
+- V24 RC2: inventário agregado de metadados do acervo e resumo do preenchimento de campos opcionais nos novos registros com sintomas. As referências da biblioteca não são atribuídas às regras do motor sem evidência de vínculo; presença de um campo não comprova validade científica ou completude clínica.
+- V24 RC3: apresentação explícita da origem da classificação documental (equivalências gravadas ou legado), proteção de índices da comparação e roteiro de revisão humana em `REVISAO-DOCUMENTAL-V24.md`, sem alteração de pontuação.
 
 Sinônimos não pontuam em duplicidade.
 
@@ -56,13 +59,13 @@ Após a instalação das dependências, a internet é necessária para a consult
 
 ## Armazenamento e backups
 
-O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. Para preservar as candidatas anteriores mesmo se estiverem abertas, o caminho padrão da V23 final é `%LOCALAPPDATA%\Sintomar-23-Continuity-Final`, separado das RC1, RC2, RC3, V22 e V21. Não aponte a V23 para dados reais durante testes.
+O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V24 final é `%LOCALAPPDATA%\Sintomar-24-Intelligence-Final`, separado da RC1, RC2, RC3 e versões anteriores mesmo se estiverem abertas. Não aponte a V24 para dados reais durante testes.
 
 Uma instalação sem dados existentes cria uma base vazia.
 
 Antes de realizar manutenção, feche o aplicativo e faça uma cópia da pasta de dados completa, incluindo `sintomar.db` e `chave.key`. Não publique esses arquivos.
 
-Para experimentar uma cópia fictícia da RC3 ou de uma versão anterior, feche a instalação de origem antes de copiar, copie a pasta de dados inteira e utilize `--dados` apontando somente para essa cópia. A V23 mantém a verificação de amostras dos campos cifrados ao iniciar: se a chave estiver ausente, inválida ou divergente, a abertura será interrompida. Não gere uma nova chave para uma base existente; restaure o arquivo de chave original junto do banco.
+Para experimentar uma cópia fictícia da RC1 ou de uma versão anterior, feche a instalação de origem antes de copiar, copie a pasta de dados inteira e utilize `--dados` apontando somente para essa cópia. A V24 mantém a verificação de amostras dos campos cifrados ao iniciar: se a chave estiver ausente, inválida ou divergente, a abertura será interrompida. Não gere uma nova chave para uma base existente; restaure o arquivo de chave original junto do banco.
 
 Para abrir uma cópia isolada dos dados, execute no Prompt de Comando, dentro de `aplicativo`:
 

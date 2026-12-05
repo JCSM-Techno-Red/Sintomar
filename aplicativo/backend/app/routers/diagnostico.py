@@ -15,6 +15,8 @@ from app.audit import AcaoAuditoria, registrar_auditoria
 from app.database import get_db
 from app.deps import obter_perfil_local
 from app.engine import engine, conceito
+from app.proveniencia24 import registrar_proveniencia
+from app.documentacao24 import resumo_documental
 from app.mapa_corporal import sintomas_das_regioes
 from app.pdf_export import gerar_pdf_diagnostico, gerar_png_mapa_corporal
 from app.utils import nome_arquivo_seguro
@@ -96,6 +98,8 @@ def executar_diagnostico(
     clinico = _registro_clinico(dados, sintomas_confirmados)
     if sintomas_confirmados:
         clinico["uso_sintomas"] = engine.explicar_uso(sintomas_confirmados, resultados)
+        clinico["uso_sintomas"]["proveniencia"] = registrar_proveniencia(sintomas_confirmados, clinico["sintomas_negados"], resultados)
+        clinico["uso_sintomas"]["resumo_documental"] = resumo_documental(dados, clinico, medidas, mapa_corporal_dicts)
     clinico["idade_no_atendimento"] = idade_medida(paciente.data_nascimento)[1]
     if dados.glicemia:
         clinico["glicemia"]=dados.glicemia.model_dump(mode="json")

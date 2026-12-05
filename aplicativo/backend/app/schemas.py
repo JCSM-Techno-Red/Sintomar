@@ -227,10 +227,48 @@ class ResultadoDoenca(BaseModel):
     pontuacao_maxima: float
 
 
+class ProvenienciaAvaliacao(BaseModel):
+    formato: Literal["24.1"]
+    origem: Literal["catalogo_local"]
+    versao_motor: Optional[str] = None
+    motor_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    catalogo_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    equivalencias_sha256: str = Field(pattern=r"^[0-9a-f]{64}$")
+    termos_presentes: int = Field(ge=0)
+    grupos_presentes: int = Field(ge=0)
+    termos_negados: int = Field(ge=0)
+    grupos_negados: int = Field(ge=0)
+    negados_normalizados: list[str] = Field(default_factory=list)
+
+
+class ResumoDocumental(BaseModel):
+    caracterizacoes_registradas: int = Field(ge=0)
+    campos_contexto_registrados: int = Field(ge=0,le=9)
+    medidas_registradas: list[Literal["peso","altura","temperatura","glicemia"]]
+    regioes_mapa_registradas: int = Field(ge=0)
+
+
+class InventarioDocumental(BaseModel):
+    fichas_motor: int
+    fichas_motor_com_fonte_explicita: int
+    fichas_biblioteca: int
+    biblioteca_com_fonte: int
+    biblioteca_com_url: int
+    biblioteca_com_origem: int
+    biblioteca_com_data: int
+    biblioteca_metadados_completos: int
+    data_declarada_min: Optional[date] = None
+    data_declarada_max: Optional[date] = None
+    vinculo_motor_verificado: Literal[False] = False
+    fontes_verificadas_externamente: Literal[False] = False
+
+
 class UsoSintomas(BaseModel):
     pontuaram: list[str]
     em_fichas: list[str]
     sem_vinculo: list[str]
+    proveniencia: Optional[ProvenienciaAvaliacao] = None
+    resumo_documental: Optional[ResumoDocumental] = None
 
 class DiagnosticoResultado(BaseModel):
     uso_sintomas: Optional[UsoSintomas] = None
