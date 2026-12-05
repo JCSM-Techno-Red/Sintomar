@@ -1,0 +1,9 @@
+# Instalação e manutenção Windows — V29
+
+1. Extraia o ZIP completo em pasta nova. Requer Python 3.12 e `py` no Windows. Abra `aplicativo` e execute `Instalar-Sintomar.cmd` (primeira vez, conexão para obter dependências). O instalador não acessa a pasta de dados.
+2. Abra `Abrir-Sintomar.cmd`. A reabertura normal usa as dependências já instaladas; se o marcador dos requisitos não corresponder, a instalação será verificada novamente. Para demos, use `Abrir-Demonstracao.cmd`.
+3. Se falhar, execute `Instalar-Sintomar.cmd` novamente e consulte `setup_local.py --diagnostico` com o Python de `.venv`. O marcador confirma a última instalação para o arquivo de requisitos, não realiza uma auditoria de segurança.
+4. Para atualizar, siga `GUIA-ATUALIZACAO-V29.md`, mantendo a origem fechada, intacta e o destino novo. Em caso de problema, abra a versão anterior apenas com a sua própria pasta fictícia.
+5. Para remover a versão, feche seu servidor e preserve uma cópia do banco e da chave correspondente. A pasta extraída contém código e `.venv`; a pasta de dados normal está em `%LOCALAPPDATA%` e demos ficam em `Sintomar-29-Demos`. Se utilizou `--dados`, preserve o caminho escolhido. Somente depois de conferir os arquivos, remova manualmente a pasta do programa que não precisa mais. Não há desinstalador que apague dados, nem registro de sistema ou serviço instalado pelo Sintomar.
+
+Não utilize dados reais na demonstração. A distribuição não é MSI assinado ou instalador corporativo. O licenciamento do código local está em `LICENSE` (MIT); dependências e materiais de terceiros mantêm os próprios avisos. O utilitário `inventario_dependencias.py` lista versão e licença declarada nas bibliotecas efetivamente instaladas. Os metadados podem estar incompletos; isso não é uma revisão jurídica de licenças, nem inventário completo do frontend compilado ou das fontes documentais.

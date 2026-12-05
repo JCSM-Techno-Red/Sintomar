@@ -80,11 +80,11 @@ def main():
     if args.demo and args.dados is not None:
         parser.error("--demo não aceita --dados: a demonstração usa uma nova pasta isolada.")
     if args.demo:
-        demos=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-28-Demos"
+        demos=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-29-Demos"
         demos.mkdir(parents=True,exist_ok=True)
         args.dados=Path(tempfile.mkdtemp(prefix="demo-",dir=demos))
     elif args.dados is None:
-        args.dados=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-28-Experience-Final"
+        args.dados=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-29-Deployment-Final"
     with socket.socket() as sock:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
         try:

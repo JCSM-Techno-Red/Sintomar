@@ -2,7 +2,7 @@
 
 Requires Python 3.12 available via py and internet on the first run.
 """
-import os, queue, shutil, subprocess, sys, tempfile, threading, time
+import os, queue, shutil, subprocess, sys, tempfile, threading, time,json
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -44,4 +44,15 @@ with tempfile.TemporaryDirectory(prefix='sintomar clean install ') as tmp:
     launch(app,data)
     assert (app/'.venv'/'Scripts'/'python.exe').is_file()
     assert (data/'sintomar.db').is_file() and (data/'chave.key').is_file()
+    marker=app/'.venv'/'sintomar-requisitos.sha256';assert marker.is_file();before=marker.stat().st_mtime_ns
     launch(app,data,offline=True)
+    assert marker.stat().st_mtime_ns==before
+    check=subprocess.run([str(app/'.venv'/'Scripts'/'python.exe'),'-B',str(app/'setup_local.py'),'--diagnostico'],cwd=app,capture_output=True,text=True,encoding='utf-8',timeout=10);assert check.returncode==0 and 'verificada' in check.stdout
+    inventory=subprocess.run([str(app/'.venv'/'Scripts'/'python.exe'),'-B',str(app/'inventario_dependencias.py')],cwd=app,capture_output=True,text=True,encoding='utf-8',check=True,timeout=10)
+    rows=json.loads(inventory.stdout);assert any(x['nome'].lower()=='fastapi' for x in rows) and any(x['nome'].lower()=='sqlalchemy' for x in rows)
+    if len(sys.argv)>1:
+        evidence=Path(sys.argv[1]).resolve();evidence.mkdir(parents=True,exist_ok=True);(evidence/'dependencias-instaladas.json').write_text(inventory.stdout,encoding='utf-8')
+    with (app/'requirements.txt').open('a',encoding='utf-8') as f:f.write('\n# Alteração fictícia de requisitos\n')
+    check=subprocess.run([str(app/'.venv'/'Scripts'/'python.exe'),'-B',str(app/'setup_local.py'),'--verificar'],cwd=app,timeout=10)
+    assert check.returncode!=0
+    print('Marcador preservado na reabertura e alteração de requisitos detectada: OK')

@@ -1,4 +1,4 @@
-# Sintomar V28 — Experience Final (release local de demonstração)
+# Sintomar V29 — Deployment Final (release local de demonstração)
 
 **Sistema local de apoio ao registro clínico, acompanhamento de pacientes e consulta de referências em saúde.**
 
@@ -46,6 +46,9 @@ O Sintomar reúne ferramentas para organização de informações clínicas, reg
 - V28 RC1: painel Acessibilidade com tamanho da interface, contraste reforçado, busca estática pelas áreas e tutorial rápido. Ctrl+Alt+H abre e Esc fecha; preferências locais sem dados de pacientes.
 - V28 RC2: `Abrir-Demonstracao.cmd` ou `iniciar.py --demo` cria pasta nova com dois cadastros exclusivamente fictícios e aviso visível; nunca usa `--dados`. As pastas de demonstração são mantidas para consulta posterior, sem exclusão automática.
 - V28 RC3: link de salto ao conteúdo principal por teclado e matriz de 63 combinações de largura/tema/rotas com ampliação e contraste reforçados.
+- V29 RC1: instalação Windows separada com `Instalar-Sintomar.cmd`, verificação de dependências e abertura offline após instalação. Mudanças nos requisitos podem exigir reinstalação.
+- V29 RC2: `preparar_atualizacao.py` prepara uma cópia com banco e chave em destino novo, valida revisão reconhecida e preserva a origem. A migração ocorre somente ao abrir essa cópia.
+- V29 RC3: diagnóstico de instalação, inventário local de dependências e guia de desinstalação preservando dados.
 
 Sinônimos não pontuam em duplicidade.
 
@@ -61,7 +64,7 @@ Instale Python 3.12 para Windows com o inicializador `py`. O script cria um ambi
 
 1. Extraia o ZIP completo em uma pasta.
 2. Abra a pasta `aplicativo`.
-3. Execute `Abrir-Sintomar.cmd`.
+3. Execute `Instalar-Sintomar.cmd` na primeira vez (ou `Abrir-Sintomar.cmd`, que instala se necessário). Nas próximas aberturas use `Abrir-Sintomar.cmd`.
 4. Aguarde a abertura automática do navegador.
 5. Para encerrar, pressione `Ctrl+C` na janela do servidor.
 
@@ -71,7 +74,7 @@ Após a instalação das dependências, a internet é necessária para a consult
 
 ## Armazenamento e backups
 
-O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V28 final é `%LOCALAPPDATA%\Sintomar-28-Experience-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V28 para dados reais durante testes.
+O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V29 final é `%LOCALAPPDATA%\Sintomar-29-Deployment-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V29 para dados reais durante testes.
 
 Uma instalação sem dados existentes cria uma base vazia.
 

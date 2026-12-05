@@ -1,9 +1,10 @@
 @echo off
 setlocal
 cd /d "%~dp0" || exit /b 1
-if not exist ".venv\Scripts\python.exe" (
-  py -3.12 -m venv .venv || exit /b 1
+if exist ".venv\Scripts\python.exe" (
+  ".venv\Scripts\python.exe" -B setup_local.py --verificar && goto abrir
 )
-".venv\Scripts\python.exe" -m pip install -r requirements.txt || exit /b 1
+call Instalar-Sintomar.cmd || exit /b 1
+:abrir
 ".venv\Scripts\python.exe" -B iniciar.py %*
-if errorlevel 1 pause
+exit /b %errorlevel%

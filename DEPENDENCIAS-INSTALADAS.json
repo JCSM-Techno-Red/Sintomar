@@ -1,0 +1,254 @@
+[
+  {
+    "nome": "alembic",
+    "versao": "1.14.0",
+    "licenca_declarada": "MIT",
+    "classificadores": [
+      "License :: OSI Approved :: MIT License"
+    ]
+  },
+  {
+    "nome": "annotated-doc",
+    "versao": "0.0.7",
+    "licenca_declarada": "MIT",
+    "classificadores": []
+  },
+  {
+    "nome": "annotated-types",
+    "versao": "0.8.0",
+    "licenca_declarada": "MIT",
+    "classificadores": [
+      "License :: OSI Approved :: MIT License"
+    ]
+  },
+  {
+    "nome": "anyio",
+    "versao": "4.16.0",
+    "licenca_declarada": "MIT",
+    "classificadores": []
+  },
+  {
+    "nome": "APScheduler",
+    "versao": "3.10.4",
+    "licenca_declarada": "MIT",
+    "classificadores": [
+      "License :: OSI Approved :: MIT License"
+    ]
+  },
+  {
+    "nome": "certifi",
+    "versao": "2026.11.20",
+    "licenca_declarada": "MPL-2.0",
+    "classificadores": [
+      "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+    ]
+  },
+  {
+    "nome": "cffi",
+    "versao": "2.1.1",
+    "licenca_declarada": "MIT-0",
+    "classificadores": []
+  },
+  {
+    "nome": "chardet",
+    "versao": "7.7.0",
+    "licenca_declarada": "0BSD",
+    "classificadores": []
+  },
+  {
+    "nome": "click",
+    "versao": "8.5.1",
+    "licenca_declarada": "BSD-3-Clause",
+    "classificadores": []
+  },
+  {
+    "nome": "cryptography",
+    "versao": "50.0.2",
+    "licenca_declarada": "Apache-2.0 OR BSD-3-Clause",
+    "classificadores": []
+  },
+  {
+    "nome": "dnspython",
+    "versao": "2.9.2",
+    "licenca_declarada": "ISC",
+    "classificadores": []
+  },
+  {
+    "nome": "email-validator",
+    "versao": "2.4.0",
+    "licenca_declarada": "Unlicense",
+    "classificadores": [
+      "License :: OSI Approved :: The Unlicense (Unlicense)"
+    ]
+  },
+  {
+    "nome": "fastapi",
+    "versao": "0.165.0",
+    "licenca_declarada": "MIT",
+    "classificadores": []
+  },
+  {
+    "nome": "greenlet",
+    "versao": "3.5.6",
+    "licenca_declarada": "MIT AND PSF-2.0",
+    "classificadores": []
+  },
+  {
+    "nome": "h11",
+    "versao": "0.16.0",
+    "licenca_declarada": "MIT",
+    "classificadores": [
+      "License :: OSI Approved :: MIT License"
+    ]
+  },
+  {
+    "nome": "httpcore",
+    "versao": "1.0.9",
+    "licenca_declarada": "BSD-3-Clause",
+    "classificadores": [
+      "License :: OSI Approved :: BSD License"
+    ]
+  },
+  {
+    "nome": "httpx",
+    "versao": "0.28.1",
+    "licenca_declarada": "BSD-3-Clause",
+    "classificadores": [
+      "License :: OSI Approved :: BSD License"
+    ]
+  },
+  {
+    "nome": "idna",
+    "versao": "3.20",
+    "licenca_declarada": "BSD-3-Clause",
+    "classificadores": []
+  },
+  {
+    "nome": "Mako",
+    "versao": "1.4.3",
+    "licenca_declarada": "MIT",
+    "classificadores": []
+  },
+  {
+    "nome": "MarkupSafe",
+    "versao": "3.0.4",
+    "licenca_declarada": "BSD-3-Clause",
+    "classificadores": []
+  },
+  {
+    "nome": "opentelemetry-api",
+    "versao": "1.45.3",
+    "licenca_declarada": "Apache-2.0",
+    "classificadores": []
+  },
+  {
+    "nome": "pillow",
+    "versao": "13.0.0",
+    "licenca_declarada": "MIT-CMU",
+    "classificadores": []
+  },
+  {
+    "nome": "pip",
+    "versao": "25.0.1",
+    "licenca_declarada": "MIT",
+    "classificadores": [
+      "License :: OSI Approved :: MIT License"
+    ]
+  },
+  {
+    "nome": "pycparser",
+    "versao": "3.12",
+    "licenca_declarada": "BSD-3-Clause",
+    "classificadores": []
+  },
+  {
+    "nome": "pydantic",
+    "versao": "2.9.2",
+    "licenca_declarada": "MIT",
+    "classificadores": [
+      "License :: OSI Approved :: MIT License"
+    ]
+  },
+  {
+    "nome": "pydantic_core",
+    "versao": "2.23.4",
+    "licenca_declarada": "MIT",
+    "classificadores": [
+      "License :: OSI Approved :: MIT License"
+    ]
+  },
+  {
+    "nome": "python-dotenv",
+    "versao": "1.2.4",
+    "licenca_declarada": "BSD-3-Clause",
+    "classificadores": []
+  },
+  {
+    "nome": "pytz",
+    "versao": "2026.6",
+    "licenca_declarada": "MIT",
+    "classificadores": [
+      "License :: OSI Approved :: MIT License"
+    ]
+  },
+  {
+    "nome": "reportlab",
+    "versao": "4.2.5",
+    "licenca_declarada": "BSD license (see license.txt for details), Copyright (c) 2000-2022, ReportLab Inc.",
+    "classificadores": [
+      "License :: OSI Approved :: BSD License"
+    ]
+  },
+  {
+    "nome": "six",
+    "versao": "1.17.0",
+    "licenca_declarada": "MIT",
+    "classificadores": [
+      "License :: OSI Approved :: MIT License"
+    ]
+  },
+  {
+    "nome": "SQLAlchemy",
+    "versao": "2.0.58",
+    "licenca_declarada": "MIT",
+    "classificadores": []
+  },
+  {
+    "nome": "starlette",
+    "versao": "1.10.0",
+    "licenca_declarada": "BSD-3-Clause",
+    "classificadores": []
+  },
+  {
+    "nome": "typing-inspection",
+    "versao": "0.4.5",
+    "licenca_declarada": "MIT",
+    "classificadores": []
+  },
+  {
+    "nome": "typing_extensions",
+    "versao": "4.16.0",
+    "licenca_declarada": "PSF-2.0",
+    "classificadores": []
+  },
+  {
+    "nome": "tzdata",
+    "versao": "2026.6",
+    "licenca_declarada": "Apache-2.0",
+    "classificadores": []
+  },
+  {
+    "nome": "tzlocal",
+    "versao": "5.4.5",
+    "licenca_declarada": "MIT",
+    "classificadores": []
+  },
+  {
+    "nome": "uvicorn",
+    "versao": "0.32.0",
+    "licenca_declarada": "BSD-3-Clause",
+    "classificadores": [
+      "License :: OSI Approved :: BSD License"
+    ]
+  }
+]
