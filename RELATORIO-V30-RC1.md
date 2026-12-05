@@ -1,0 +1,3 @@
+# V30 Professional RC1 — segurança defensiva
+
+Data: 02/12/2026. Controles locais: host limitado ao loopback, verificação de origem de gravações com Origin presente, cabeçalhos de defesa e no-store. Teste `test_local_controls.py` confirmou cabeçalhos, gravação legítima e Edge. Lista de 36 versões Windows/Python 3.12 fixada a partir da instalação V29; `pip-audit` dos requisitos e lock sem vulnerabilidades conhecidas reportadas nesta consulta. Instalação limpa com lista fixa 55,66 s, reabertura offline 2,51 s, correspondência das versões instaladas, diagnóstico, marcador e mudança de requisitos aprovados. Evidências em JSON. Não há garantia de segurança nem autenticação real. Sem publicação.

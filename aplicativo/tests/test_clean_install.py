@@ -50,6 +50,8 @@ with tempfile.TemporaryDirectory(prefix='sintomar clean install ') as tmp:
     check=subprocess.run([str(app/'.venv'/'Scripts'/'python.exe'),'-B',str(app/'setup_local.py'),'--diagnostico'],cwd=app,capture_output=True,text=True,encoding='utf-8',timeout=10);assert check.returncode==0 and 'verificada' in check.stdout
     inventory=subprocess.run([str(app/'.venv'/'Scripts'/'python.exe'),'-B',str(app/'inventario_dependencias.py')],cwd=app,capture_output=True,text=True,encoding='utf-8',check=True,timeout=10)
     rows=json.loads(inventory.stdout);assert any(x['nome'].lower()=='fastapi' for x in rows) and any(x['nome'].lower()=='sqlalchemy' for x in rows)
+    pinned=dict(line.strip().split('==') for line in (app/'requirements-lock.txt').read_text(encoding='utf-8').splitlines() if line and not line.startswith('#'))
+    installed={x['nome'].lower():x['versao'] for x in rows};assert all(installed.get(k.lower())==v for k,v in pinned.items())
     if len(sys.argv)>1:
         evidence=Path(sys.argv[1]).resolve();evidence.mkdir(parents=True,exist_ok=True);(evidence/'dependencias-instaladas.json').write_text(inventory.stdout,encoding='utf-8')
     with (app/'requirements.txt').open('a',encoding='utf-8') as f:f.write('\n# Alteração fictícia de requisitos\n')

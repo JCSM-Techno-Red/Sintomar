@@ -1,0 +1,3 @@
+# V30 — Professional (preparação técnica, não certificação)
+
+RC1: revisão de segurança defensiva do código e configuração; cabeçalhos locais e origem de gravações, auditoria de dependências e testes funcionais. RC2: arquitetura, desempenho/estabilidade em dados fictícios, documentação e limites de privacidade. RC3: manual de demonstração e critérios de prontidão para avaliação profissional, regulatória e piloto supervisionado. Final: regressão, pacote independente e relatório com pendências explícitas. Não autoriza uso clínico, piloto com pessoas reais ou publicação. Validação profissional, avaliação regulatória, segurança independente e privacidade exigem responsáveis qualificados e evidência externa.

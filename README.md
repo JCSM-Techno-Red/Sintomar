@@ -1,4 +1,4 @@
-# Sintomar V29 — Deployment Final (release local de demonstração)
+# Sintomar V30 — Professional Final (release local de demonstração)
 
 **Sistema local de apoio ao registro clínico, acompanhamento de pacientes e consulta de referências em saúde.**
 
@@ -49,6 +49,9 @@ O Sintomar reúne ferramentas para organização de informações clínicas, reg
 - V29 RC1: instalação Windows separada com `Instalar-Sintomar.cmd`, verificação de dependências e abertura offline após instalação. Mudanças nos requisitos podem exigir reinstalação.
 - V29 RC2: `preparar_atualizacao.py` prepara uma cópia com banco e chave em destino novo, valida revisão reconhecida e preserva a origem. A migração ocorre somente ao abrir essa cópia.
 - V29 RC3: diagnóstico de instalação, inventário local de dependências e guia de desinstalação preservando dados.
+- V30 RC1: controles defensivos da edição local, cabeçalhos de resposta, proteção de origem de gravações do navegador e lista fixa de dependências de execução. Não constitui certificação de segurança.
+- V30 RC2: arquitetura técnica documentada e baseline de 300 cadastros, 60 avaliações e 36 leituras concorrentes sintéticas; evidência JSON, sem mudança no motor ou schema.
+- V30 RC3: manual de usuário e guia de demonstração acessível pela busca de áreas, critérios de prontidão e pendências explícitas de avaliação externa. Não há autorização para uso assistencial, piloto real ou publicação.
 
 Sinônimos não pontuam em duplicidade.
 
@@ -74,7 +77,7 @@ Após a instalação das dependências, a internet é necessária para a consult
 
 ## Armazenamento e backups
 
-O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V29 final é `%LOCALAPPDATA%\Sintomar-29-Deployment-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V29 para dados reais durante testes.
+O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V30 final é `%LOCALAPPDATA%\Sintomar-30-Professional-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V30 para dados reais durante testes.
 
 Uma instalação sem dados existentes cria uma base vazia.
 

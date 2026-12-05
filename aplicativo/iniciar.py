@@ -80,11 +80,11 @@ def main():
     if args.demo and args.dados is not None:
         parser.error("--demo não aceita --dados: a demonstração usa uma nova pasta isolada.")
     if args.demo:
-        demos=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-29-Demos"
+        demos=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-30-Demos"
         demos.mkdir(parents=True,exist_ok=True)
         args.dados=Path(tempfile.mkdtemp(prefix="demo-",dir=demos))
     elif args.dados is None:
-        args.dados=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-29-Deployment-Final"
+        args.dados=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-30-Professional-Final"
     with socket.socket() as sock:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
         try:
@@ -100,7 +100,8 @@ def main():
         from alembic import command
         from alembic.config import Config
         import uvicorn
-        from fastapi.responses import FileResponse, PlainTextResponse
+        from fastapi.responses import FileResponse, PlainTextResponse, JSONResponse
+        from starlette.middleware.trustedhost import TrustedHostMiddleware
         from fastapi.staticfiles import StaticFiles
         from fastapi import FastAPI
         from app.main import app as api, _ciclo_de_vida
@@ -130,14 +131,24 @@ def main():
                     criado=cliente.post("/pacientes",json={"nome":nome,"observacoes":"Exemplo fictício, exclusivamente para demonstração."})
                     criado.raise_for_status()
         site = FastAPI(lifespan=_ciclo_de_vida, docs_url=None, redoc_url=None, openapi_url=None)
+        site.add_middleware(TrustedHostMiddleware,allowed_hosts=['127.0.0.1','localhost'])
         @site.get("/modo-demo")
         def modo_demo():
             return {"demo":args.demo}
         @site.middleware("http")
         async def privacidade_respostas(request, call_next):
-            resposta = await call_next(request)
-            if request.url.path.startswith("/api/"):
+            origin=request.headers.get('origin')
+            expected=f"{request.url.scheme}://{request.headers.get('host','')}"
+            if request.method in {'POST','PUT','PATCH','DELETE'} and origin is not None and origin!=expected:
+                resposta=JSONResponse({'detail':'Origem da solicitação não permitida na edição local.'},status_code=403)
+            else:
+                resposta = await call_next(request)
+            if request.url.path.startswith("/api/") or request.url.path=='/modo-demo':
                 resposta.headers["Cache-Control"] = "no-store"
+            resposta.headers['X-Content-Type-Options']='nosniff'
+            resposta.headers['Referrer-Policy']='no-referrer'
+            resposta.headers['X-Frame-Options']='DENY'
+            resposta.headers['Content-Security-Policy']="frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
             return resposta
         instancia = os.getenv("SINTOMAR_INSTANCIA")
         if instancia:
