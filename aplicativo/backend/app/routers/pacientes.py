@@ -9,6 +9,8 @@ pertence ao usuário autenticado — essas contam como tentativa não
 autorizada para fins de auditoria (feature 5).
 """
 from typing import List, Optional
+from datetime import datetime, timezone
+import json
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status, Query
 from fastapi.responses import Response
@@ -19,7 +21,7 @@ from app.audit import AcaoAuditoria, registrar_auditoria
 from app.database import get_db
 from app.deps import obter_perfil_local
 from app.utils import idade_medida, nome_arquivo_seguro
-from app.pdf_export import gerar_pdf_ficha_paciente
+from app.pdf_export import gerar_pdf_ficha_paciente, gerar_pdf_prontuario_longitudinal
 
 router = APIRouter(prefix="/pacientes", tags=["Pacientes"])
 
@@ -242,3 +244,39 @@ def exportar_ficha_pdf(
         media_type="application/pdf",
         headers={"Content-Disposition": f'attachment; filename="{nome_arquivo}"'},
     )
+
+
+@router.get("/{paciente_id}/prontuario/pdf")
+def exportar_prontuario(paciente_id: str, request: Request, confirmacao: bool = Query(False),
+                        incluir_contexto: bool = Query(False), limite: int = Query(25, ge=1, le=50),
+                        inicio: datetime = Query(None), fim: datetime = Query(None),
+                        usuario_atual: models.Usuario = Depends(obter_perfil_local), db: Session = Depends(get_db)):
+    # Declaração de intenção, não autenticação ou verificação de autorização.
+    if not confirmacao:
+        raise HTTPException(422, detail="Confirme a intenção de exportar o documento.")
+    def utc_naive(value):
+        if value is None:return None
+        if value.utcoffset() is None:raise HTTPException(422, detail="Informe data e hora com fuso.")
+        return value.astimezone(timezone.utc).replace(tzinfo=None)
+    start,end=utc_naive(inicio),utc_naive(fim)
+    if start is not None and end is not None and start>=end:
+        raise HTTPException(422, detail="O início deve ser anterior ao fim.")
+    paciente=_obter_paciente_do_usuario_auditado(db,paciente_id,usuario_atual,request,AcaoAuditoria.EXPORTAR_PDF)
+    q=db.query(models.Diagnostico).filter_by(paciente_id=paciente.id,usuario_id=usuario_atual.id)
+    if start is not None:q=q.filter(models.Diagnostico.data_hora>=start)
+    if end is not None:q=q.filter(models.Diagnostico.data_hora<end)
+    total=q.count()
+    rows=q.order_by(models.Diagnostico.data_hora.desc(),models.Diagnostico.id.desc()).limit(limite).all()
+    registros=[]
+    for row in rows:
+        clinico=json.loads(row.registro_clinico) if row.registro_clinico else {}
+        registros.append(dict(id=row.id,data_hora=row.data_hora,sintomas=json.loads(row.sintomas_selecionados),
+            sintomas_negados=clinico.get("sintomas_negados",[]),regioes=len(json.loads(row.mapa_corporal)) if row.mapa_corporal else 0,
+            antropometria=json.loads(row.antropometria) if row.antropometria else None,temperatura_c=clinico.get("temperatura_c"),
+            glicemia=clinico.get("glicemia"),contexto=clinico.get("contexto_clinico") if incluir_contexto else None))
+    pdf=gerar_pdf_prontuario_longitudinal(paciente.nome,registros,total,inicio,fim,incluir_contexto)
+    registrar_auditoria(db,usuario=usuario_atual,request=request,acao=AcaoAuditoria.EXPORTAR_PDF,sucesso=True,
+        paciente_id=paciente.id,paciente_nome=paciente.nome,
+        detalhe=f"Exportação longitudinal confirmada; {len(registros)} de {total} avaliações; contexto {'incluído' if incluir_contexto else 'não incluído'}.")
+    nome=nome_arquivo_seguro(f"acompanhamento_{paciente.nome}")
+    return Response(pdf,media_type="application/pdf",headers={"Content-Disposition":f'attachment; filename="{nome}"',"Cache-Control":"no-store"})

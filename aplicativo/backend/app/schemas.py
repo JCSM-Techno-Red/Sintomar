@@ -262,6 +262,63 @@ class DiagnosticoHistoricoItem(BaseModel):
     regioes_mapa_corporal: int = 0
 
 
+class AvaliacaoContinuity(BaseModel):
+    id: str
+    data_hora: datetime
+    sintomas: list[str] = Field(default_factory=list)
+    sintomas_negados: list[str] = Field(default_factory=list)
+    regioes_mapa_corporal: int = 0
+    antropometria: Optional[Antropometria] = None
+    temperatura_c: Optional[float] = None
+    glicemia: Optional[Glicemia] = None
+
+
+class SintomaRecorrente(BaseModel):
+    nome: str
+    presentes: int
+    negados: int
+
+
+class ContinuidadePaciente(BaseModel):
+    itens: list[AvaliacaoContinuity]
+    total: int
+    pagina: int
+    limite: int
+    amostra_recorrencia: int
+    recorrentes: list[SintomaRecorrente]
+
+
+class ComparacaoAvaliacoes(BaseModel):
+    primeira: AvaliacaoContinuity
+    segunda: AvaliacaoContinuity
+
+
+CategoriaContexto = Literal["todas", "alergias", "medicamentos", "antecedentes", "exposicoes_habitos", "anotacoes"]
+CampoContexto = Literal["alergias", "medicamentos_em_uso", "condicoes_preexistentes", "historico_familiar",
+                        "cirurgias_anteriores", "historico_lesoes", "exposicoes", "habitos", "observacoes"]
+
+
+class DeclaracaoContexto(BaseModel):
+    campo: CampoContexto
+    texto: str
+
+
+class ContextoHistoricoItem(BaseModel):
+    avaliacao_id: str
+    data_hora: datetime
+    campos: list[DeclaracaoContexto]
+
+
+class HistoricoContextoPaciente(BaseModel):
+    itens: list[ContextoHistoricoItem]
+    categoria: CategoriaContexto
+    total_avaliacoes: int
+    avaliadas: int
+    total_com_registro: int
+    pagina: int
+    limite: int
+
+
 # ========== SINTOMAS / DOENÇAS (catálogo) ==========
 
 class CatalogoSintomas(BaseModel):
