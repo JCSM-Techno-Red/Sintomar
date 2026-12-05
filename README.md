@@ -1,4 +1,4 @@
-# Sintomar V26 — Management Final (release local de demonstração)
+# Sintomar V27 — Insight Final (release local de demonstração)
 
 **Sistema local de apoio ao registro clínico, acompanhamento de pacientes e consulta de referências em saúde.**
 
@@ -40,6 +40,9 @@ O Sintomar reúne ferramentas para organização de informações clínicas, reg
 - V26 RC1: central Gestão local, somente consulta, com versão instalada, revisão do banco, configuração do agendador, histórico resumido dos backups e verificação rápida SQLite. Não oferece operações destrutivas ou autenticação profissional.
 - V26 RC2: utilitário local `copia_local.py` cria backup manual verificado e recupera em pasta nova, preservando a origem. Não inclui a chave no backup; conserve a chave separadamente. Não há operação por HTTP.
 - V26 RC3: resumo agregado de atividade administrativa e backups por 7, 30 ou 90 dias, sem identificadores, nomes ou detalhes. Inventário de limites de privacidade em `PRIVACIDADE-V26.md`.
+- V27 RC1: painel de atividade administrativa com contagens por dia UTC de avaliações salvas e marcações criadas, recortes de 7/30/90 dias, barras e números. Sem novos cálculos clínicos.
+- V27 RC2: exportação PDF e CSV com confirmação, apenas totais do período; contagens de 1–4 apresentadas como intervalo, sem dados individuais. Não constitui garantia de anonimização.
+- V27 RC3: gráfico paginado de 15 dias, escala comum, intervalo UTC explícito, valores textuais e navegação por teclado. Recarregar ou trocar período reinicia a confirmação de exportação.
 
 Sinônimos não pontuam em duplicidade.
 
@@ -65,7 +68,7 @@ Após a instalação das dependências, a internet é necessária para a consult
 
 ## Armazenamento e backups
 
-O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V26 final é `%LOCALAPPDATA%\Sintomar-26-Management-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V26 para dados reais durante testes.
+O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V27 final é `%LOCALAPPDATA%\Sintomar-27-Insight-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V27 para dados reais durante testes.
 
 Uma instalação sem dados existentes cria uma base vazia.
 

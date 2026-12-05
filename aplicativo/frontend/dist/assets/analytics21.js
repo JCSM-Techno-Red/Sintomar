@@ -5,6 +5,7 @@ import {createPatientTabs} from "./patient-tabs23.js";
 import {createDocumentation} from "./documentation24.js";
 import {createSentinel} from "./sentinel25.js";
 import {createManagement} from "./management26.js";
+import {createInsight} from "./insight27.js";
 
 export function createAnalytics(React,api){
   const h=React.createElement;
@@ -63,5 +64,5 @@ export function createAnalytics(React,api){
   }
   const PatientTabs=createPatientTabs(React,{Continuity,ContextHistory,Measurements});
   const {Central,Mark}=createSentinel(React,api);
-  return {Use,Measurements:PatientTabs,LibraryDocumentation,SentinelCentral:Central,SentinelMark:Mark,Management:createManagement(React,api)};
+  return {Use,Measurements:PatientTabs,LibraryDocumentation,SentinelCentral:Central,SentinelMark:Mark,Management:createManagement(React,api),Insight:createInsight(React,api)};
 }
