@@ -49,7 +49,7 @@ export function createContinuity(React, api) {
       try{const {data}=await api.get('/diagnostico/continuidade/'+encodeURIComponent(id)+'/comparacao',{params:{primeira:chosen[0],segunda:chosen[1]},signal:controller.signal});if(!controller.signal.aborted)setComparison(data)}catch{if(!controller.signal.aborted)setCompareError(true)}finally{if(!controller.signal.aborted)setComparing(false)}
     }
     return h('section',{className:'card c15-timeline ct23','aria-label':'Acompanhamento longitudinal'},
-      h('div',{className:'p141-title'},h('h2',null,'Linha do tempo de atendimentos'),h('small',null,'V23 · Continuity')),
+      h('div',{className:'p141-title'},h('h2',null,'Linha do tempo de atendimentos'),h('small',null,'Acompanhamento')),
       h('p',{className:'p141-note'},'Explore registros efetivamente salvos deste paciente, sem alterar avaliações anteriores.'),
       h('div',{className:'ct23-filters'},h('label',null,'Data inicial',h('input',{type:'date',value:inicio,onChange:e=>change(setInicio,e.target.value)})),h('label',null,'Data final',h('input',{type:'date',value:fim,onChange:e=>change(setFim,e.target.value)})),h('button',{className:'btn btn-secondary',onClick:()=>{change(setInicio,'');setFim('')}},'Limpar período')),
       invalid?h('p',{role:'alert',className:'dash-erro'},'A data inicial não pode ser posterior à final.'):error?h('p',{role:'alert'},'Não foi possível carregar a linha do tempo. ',h('button',{className:'btn btn-secondary',onClick:()=>setRetry(x=>x+1)},'Tentar novamente')):!data?h('p',{role:'status'},'Carregando atendimentos…'):

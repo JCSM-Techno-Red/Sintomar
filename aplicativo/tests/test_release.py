@@ -1,6 +1,6 @@
-"""Compare a synthetic V30.0.6 installation with V30.0.7, never production data.
+"""Compare a synthetic V30.0.7 installation with V30.0.8, never production data.
 
-Usage: python -B tests/test_release.py <path to extracted V30.0.6 aplicativo>
+Usage: python -B tests/test_release.py <path to extracted V30.0.7 aplicativo>
 """
 import contextlib, hashlib, json, os, shutil, sqlite3, statistics, subprocess, sys, tempfile, threading, time
 from pathlib import Path
@@ -76,7 +76,7 @@ def main():
             rev=db.execute('SELECT version_num FROM alembic_version').fetchone()[0]
         assert rev=='250000000002'
         snapshots=list((copied/'backups').glob('antes-atualizacao-*.db')); assert len(snapshots)==0
-        print('Cópia V30.0.6 -> V30.0.7: 100 cadastros, medição, contexto, exportação longitudinal, sem mudança de schema, original preservado; revisão',rev)
+        print('Cópia V30.0.7 -> V30.0.8: 100 cadastros, medição, contexto, exportação longitudinal, sem mudança de schema, original preservado; revisão',rev)
         # Exercise the real migration path in another disposable copy only.
         legacy=tmp/'legacy'; shutil.copytree(original,legacy)
         migration_env={**os.environ,'DATABASE_URL':'sqlite:///'+(legacy/'sintomar.db').as_posix(),
@@ -104,8 +104,8 @@ def main():
             assert run.returncode!=0 and 'chave.key' in run.stderr,kind
             assert sha(fixture/'sintomar.db')==before
         print('Chave ausente, incorreta ou inválida: abertura interrompida, bancos fictícios intactos; no-store OK')
-        print('Inicialização V30.0.6/V30.0.7 (s):',round(start21,2),round(start22,2))
+        print('Inicialização V30.0.7/V30.0.8 (s):',round(start21,2),round(start22,2))
         print('Rotas (mediana ms, máximo ms, registros):')
-        for path in old: print(path, 'V30.0.6',old[path], 'V30.0.7',new[path])
+        for path in old: print(path, 'V30.0.7',old[path], 'V30.0.8',new[path])
 
 if __name__=='__main__':main()

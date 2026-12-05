@@ -46,7 +46,7 @@ export function createReasoning(React) {
       h("div", {className:"r16-content"},
         h("p", null, "Pontuação registrada nesta avaliação: ", h("b", null, number.format(result.pontuacao_bruta)),
           " de ", h("b", null, number.format(result.pontuacao_maxima)), " pontos do catálogo para esta hipótese."),
-        result.versao_motor==="19" && h("small",null,"Motor 19 · Termos equivalentes são agrupados pelo maior peso da ficha."),
+        result.versao_motor==="19" && h("small",null,"Termos equivalentes são agrupados pelo maior peso da ficha."),
         !result.versao_motor && h("small",null,"Versão do motor não informada neste registro."),
         group("Sintomas selecionados que pontuaram", result.sintomas_correspondentes, "Nenhum."),
         group("Explicitamente negados nesta hipótese", absent, "Nenhum registrado."),

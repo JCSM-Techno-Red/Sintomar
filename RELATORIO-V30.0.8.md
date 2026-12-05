@@ -1,0 +1,7 @@
+# Atividade diária automática e interface sem número de versão
+
+V30.0.8 — 02/12/2026. Cópia independente da edição anterior.
+
+Atividade de registros passa a abrir em Hoje, usando o fuso horário local do navegador e contabilizando apenas avaliações e marcações existentes do dia em questão. A consulta atualiza-se automaticamente a cada 30 segundos enquanto visível e ao retornar à tela. Mantidos filtros 7, 30 e 90 dias em UTC e atualização manual. PDF/CSV continua requerendo confirmação, com fuso identificado no relatório diário e supressão de contagens pequenas; não se cria arquivo automaticamente. Nenhum registro clínico adicional é gerado. Números de versão removidos de Ajuda, Academia, guia, Gestão local e rótulos históricos; mantidos identificação técnica, API, arquivos e dados de rastreabilidade internos. Sem mudança no schema ou cálculo clínico.
+
+Testes: fuso America/Sao_Paulo, separação de registro imediatamente anterior à meia-noite, atualização a cada 30 s, retorno de foco, exportação confirmada, recortes, mobile e fuso inválido; regressão de gráficos e PDF/CSV; 27 combinações administrativas; tutorial 42 exercícios; 14 telas e Ajuda sem número de edição ou revisão visíveis; Gestão local e guia; estabilidade 7/7; cópia de 100 cadastros fictícios, migração legada e proteção de chaves. A primeira execução concorrente de um teste de histórico aprovou as asserções, mas uma pasta temporária do Windows permaneceu momentaneamente bloqueada; reexecução isolada completou com sucesso. Nenhuma instalação anterior ou repositório alterado.

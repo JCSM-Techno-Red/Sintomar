@@ -20,7 +20,7 @@ export function createContextHistory(React,api){
       return ()=>controller.abort();
     },[id,category,inicio,fim,pagina,retry,invalid]);
     return h('section',{className:'card c15-timeline ctx23','aria-label':'Histórico do contexto clínico'},
-      h('div',{className:'p141-title'},h('h2',null,'Histórico do contexto clínico'),h('small',null,'V23 · Continuity')),
+      h('div',{className:'p141-title'},h('h2',null,'Histórico do contexto clínico'),h('small',null,'Acompanhamento')),
       h('p',{className:'p141-note'},'Declarações como registradas nas avaliações. Não constituem uma lista confirmada de condições, alergias ou medicamentos atuais; confirme as informações com o profissional responsável.'),
       h('div',{className:'ct23-filters'},
         h('label',null,'Categoria',h('select',{'aria-label':'Categoria do contexto',value:category,onChange:e=>change(setCategory,e.target.value)},categories.map(([key,label])=>h('option',{key,value:key},label)))),
