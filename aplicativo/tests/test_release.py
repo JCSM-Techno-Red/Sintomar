@@ -1,6 +1,6 @@
-"""Compare a synthetic V25 RC1 installation with V25 RC2, never production data.
+"""Compare a synthetic V25 final installation with V26 final, never production data.
 
-Usage: python -B tests/test_release.py <path to extracted V25 RC1 aplicativo>
+Usage: python -B tests/test_release.py <path to extracted V25 final aplicativo>
 """
 import contextlib, hashlib, json, os, shutil, sqlite3, statistics, subprocess, sys, tempfile, threading, time
 from pathlib import Path
@@ -75,11 +75,8 @@ def main():
             assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
             rev=db.execute('SELECT version_num FROM alembic_version').fetchone()[0]
         assert rev=='250000000002'
-        snapshots=list((copied/'backups').glob('antes-atualizacao-*.db')); assert len(snapshots)==1
-        with contextlib.closing(sqlite3.connect(snapshots[0])) as db:
-            assert db.execute('SELECT version_num FROM alembic_version').fetchone()[0]=='250000000001'
-            assert db.execute('PRAGMA integrity_check').fetchone()[0]=='ok'
-        print('Cópia V25 RC1 -> V25 RC2: 100 cadastros, medição, contexto, exportação longitudinal, backup íntegro, original preservado; revisão',rev)
+        snapshots=list((copied/'backups').glob('antes-atualizacao-*.db')); assert len(snapshots)==0
+        print('Cópia V25 final -> V26 final: 100 cadastros, medição, contexto, exportação longitudinal, sem mudança de schema, original preservado; revisão',rev)
         # Exercise the real migration path in another disposable copy only.
         legacy=tmp/'legacy'; shutil.copytree(original,legacy)
         migration_env={**os.environ,'DATABASE_URL':'sqlite:///'+(legacy/'sintomar.db').as_posix(),
@@ -107,8 +104,8 @@ def main():
             assert run.returncode!=0 and 'chave.key' in run.stderr,kind
             assert sha(fixture/'sintomar.db')==before
         print('Chave ausente, incorreta ou inválida: abertura interrompida, bancos fictícios intactos; no-store OK')
-        print('Inicialização V25 RC1/V25 RC2 (s):',round(start21,2),round(start22,2))
+        print('Inicialização V25 final/V26 final (s):',round(start21,2),round(start22,2))
         print('Rotas (mediana ms, máximo ms, registros):')
-        for path in old: print(path, 'V25 RC1',old[path], 'V25 RC2',new[path])
+        for path in old: print(path, 'V25 final',old[path], 'V26 final',new[path])
 
 if __name__=='__main__':main()

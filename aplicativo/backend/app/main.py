@@ -7,7 +7,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import CORS_ORIGINS
-from app.routers import pacientes, diagnostico, catalogo, auditoria, turno, sentinel
+from app.routers import pacientes, diagnostico, catalogo, auditoria, turno, sentinel, management
 from app.scheduler import iniciar_scheduler_backup, parar_scheduler_backup
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
@@ -33,7 +33,7 @@ async def _ciclo_de_vida(app: FastAPI):
 app = FastAPI(
     title="Sintomar API",
     description="API de auxílio a diagnóstico médico baseado em sintomas, com gestão de pacientes locais.",
-    version="25.0.0",
+    version="26.0.0",
     lifespan=_ciclo_de_vida,
 )
 
@@ -51,6 +51,7 @@ app.include_router(catalogo.router)
 app.include_router(auditoria.router)
 app.include_router(turno.router)
 app.include_router(sentinel.router)
+app.include_router(management.router)
 
 
 @app.get("/", tags=["Status"])

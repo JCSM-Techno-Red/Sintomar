@@ -1,4 +1,4 @@
-# Sintomar V25 — Sentinel Final (release local de demonstração)
+# Sintomar V26 — Management Final (release local de demonstração)
 
 **Sistema local de apoio ao registro clínico, acompanhamento de pacientes e consulta de referências em saúde.**
 
@@ -37,6 +37,9 @@ O Sintomar reúne ferramentas para organização de informações clínicas, reg
 - V25 RC1: central de revisão documental manual, vinculada às avaliações existentes. Permite marcar por categoria e acompanhar estados pendente, revisada e resolvida, sem alertas clínicos automáticos ou mudança na avaliação original.
 - V25 RC2: histórico de eventos gravados junto das mudanças, vínculo com o turno aberto quando houver, filtros por turno e acesso pela gestão de turnos. Marcações RC1 mantêm seu estado; a migração não inventa eventos passados.
 - V25 RC3: histórico paginado com 20 eventos por página, sem ocultar registros anteriores; indicação de que o filtro por turno mostra o estado atual da marcação.
+- V26 RC1: central Gestão local, somente consulta, com versão instalada, revisão do banco, configuração do agendador, histórico resumido dos backups e verificação rápida SQLite. Não oferece operações destrutivas ou autenticação profissional.
+- V26 RC2: utilitário local `copia_local.py` cria backup manual verificado e recupera em pasta nova, preservando a origem. Não inclui a chave no backup; conserve a chave separadamente. Não há operação por HTTP.
+- V26 RC3: resumo agregado de atividade administrativa e backups por 7, 30 ou 90 dias, sem identificadores, nomes ou detalhes. Inventário de limites de privacidade em `PRIVACIDADE-V26.md`.
 
 Sinônimos não pontuam em duplicidade.
 
@@ -62,7 +65,7 @@ Após a instalação das dependências, a internet é necessária para a consult
 
 ## Armazenamento e backups
 
-O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V25 final é `%LOCALAPPDATA%\Sintomar-25-Sentinel-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V25 para dados reais durante testes.
+O aplicativo utiliza um diretório local de dados em `%LOCALAPPDATA%`. O caminho padrão da V26 final é `%LOCALAPPDATA%\Sintomar-26-Management-Final`, separado das versões anteriores mesmo se estiverem abertas. Não aponte a V26 para dados reais durante testes.
 
 Uma instalação sem dados existentes cria uma base vazia.
 

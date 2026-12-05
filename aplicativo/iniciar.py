@@ -73,7 +73,7 @@ def abrir_quando_pronto(url):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--sem-navegador", action="store_true")
-    parser.add_argument("--dados", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-25-Sentinel-Final")
+    parser.add_argument("--dados", type=Path, default=Path(os.environ["LOCALAPPDATA"]) / "Sintomar-26-Management-Final")
     args = parser.parse_args()
     with socket.socket() as sock:
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
